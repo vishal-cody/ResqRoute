@@ -1,0 +1,2065 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap");
+.closure line {
+  stroke: #b63631;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+.routeaudit {
+  margin-top: 12px;
+  padding: 9px 10px;
+  border-radius: 5px;
+  background: #eef5f1;
+  display: grid;
+  gap: 3px;
+}
+.routeaudit b {
+  font: 9px "DM Mono";
+  color: #247a65;
+}
+.routeaudit span {
+  font: 9px Manrope;
+  color: #668078;
+}
+.fireprotocol {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 19px;
+  padding: 12px;
+  border: 1px solid #f3c4b9;
+  border-radius: 6px;
+  background: #fff5f2;
+  color: #bd493f;
+}
+.fireprotocol > span {
+  font-size: 18px;
+}
+.fireprotocol b,
+.fireprotocol small {
+  display: block;
+}
+.fireprotocol b {
+  font-size: 10px;
+}
+.fireprotocol small {
+  margin-top: 4px;
+  color: #8e6a65;
+  font: 9px/1.45 Manrope;
+}
+.fireincident {
+  background: #fff7f3;
+  border-radius: 5px;
+  padding-top: 10px !important;
+}
+.fireincident > span {
+  color: #e45449;
+}
+.vehicle.selected.fireunit span {
+  background: #e67837;
+  border-color: #ffe0bf;
+}
+.simulator button:disabled,
+.simulator button.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.accept:disabled {
+  cursor: default;
+  opacity: 0.62;
+}
+.road i.bypass-edge {
+  background: #23866d;
+  height: 3px;
+}
+.block {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.block small {
+  box-shadow: 0 2px 7px #7b302b2b;
+}
+.activeroute.transport {
+  filter: drop-shadow(0 1px 1px #0d554880);
+}
+.park {
+  fill: #cfe2ce;
+  stroke: #bdd4bd;
+  stroke-width: 0.25;
+}
+.roadgrid path {
+  fill: none;
+  stroke: #f5f7f4;
+  stroke-width: 2.2;
+  filter: drop-shadow(0 1px 0 #bac6ba);
+}
+.avenues path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4.4;
+  filter: drop-shadow(0 1px 0 #aebbae);
+}
+.connectors path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.5;
+  filter: drop-shadow(0 1px 0 #aebbae);
+}
+.street {
+  position: absolute;
+  z-index: 1;
+  font: 7px "DM Mono";
+  letter-spacing: 0.4px;
+  color: #a1ada3;
+  background: #eef3edc0;
+  padding: 2px 3px;
+}
+.s1 {
+  left: 4%;
+  top: 45%;
+}
+.s2 {
+  left: 66%;
+  top: 20%;
+  transform: rotate(-90deg);
+}
+.mapfield {
+  background: #dfe8dd !important;
+}
+.citymap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #dfe8dd;
+}
+.blocks path {
+  fill: #eaf0e8;
+  stroke: #cfdbcf;
+  stroke-width: 0.22;
+}
+.minorroads path {
+  fill: none;
+  stroke: #d0dbd0;
+  stroke-width: 1.1;
+}
+.majorroads path {
+  fill: none;
+  stroke: #f8faf7;
+  stroke-width: 4.2;
+  filter: drop-shadow(0 1px 0 #bfcbbf);
+}
+.secondaryroads path {
+  fill: none;
+  stroke: #f4f7f3;
+  stroke-width: 2.1;
+}
+.routeoutline {
+  fill: none;
+  stroke: #942f2b;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.28;
+}
+.activeroute {
+  fill: none;
+  stroke: #e84e47;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 2 1;
+  animation: routeflow 1s linear infinite;
+}
+.activeroute.transport {
+  stroke: #167d68;
+}
+.neighborhood {
+  position: absolute;
+  font: 8px "DM Mono";
+  letter-spacing: 1px;
+  color: #9aa89d;
+  z-index: 1;
+}
+.n1 {
+  top: 12%;
+  left: 7%;
+}
+.n2 {
+  top: 74%;
+  left: 36%;
+}
+.n3 {
+  top: 12%;
+  right: 8%;
+}
+.routecard {
+  position: absolute;
+  z-index: 5;
+  left: 15px;
+  bottom: 16px;
+  background: #173e39;
+  color: #fff;
+  border-radius: 5px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 3px;
+  box-shadow: 0 4px 12px #183b3428;
+}
+.routecard b {
+  font: 9px "DM Mono";
+  letter-spacing: 0.45px;
+}
+.routecard small {
+  font: 8px Manrope;
+  color: #b9d1c9;
+}
+@keyframes routeflow {
+  to {
+    stroke-dashoffset: -3;
+  }
+}
+.rolebar {
+  margin: 16px 4.4% -5px;
+  padding: 14px 17px;
+  background: #173e39;
+  border-radius: 8px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  box-shadow: 0 8px 22px #143a3722;
+}
+.roleicon {
+  width: 33px;
+  height: 33px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: #34866f;
+  font-size: 17px;
+}
+.rolebar p {
+  margin: 0 0 3px;
+  font: 8px "DM Mono";
+  letter-spacing: 1px;
+  color: #95beb2;
+}
+.rolebar b {
+  font-size: 11px;
+}
+.roledata {
+  margin-left: auto;
+  display: grid;
+  text-align: right;
+  gap: 2px;
+}
+.roledata span {
+  font: 8px "DM Mono";
+  color: #9ebdb5;
+}
+.roledata strong {
+  font-size: 13px;
+}
+.rolebar button {
+  margin-left: 15px;
+  border: 1px solid #6b9f93;
+  color: #c9e2da;
+  border-radius: 4px;
+  background: transparent;
+  padding: 8px 10px;
+  font: 9px "DM Mono";
+  cursor: pointer;
+}
+.moving {
+  transition:
+    left 0.85s linear,
+    top 0.85s linear;
+}
+.maphud {
+  position: absolute;
+  top: 13px;
+  left: 15px;
+  z-index: 5;
+  background: #ffffffdb;
+  padding: 6px 8px;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px #1b3d3320;
+  display: flex;
+  gap: 7px;
+  font: 8px "DM Mono";
+  color: #638078;
+}
+.maphud span {
+  color: #e4524b;
+}
+.scoretoggle {
+  width: 100%;
+  margin-top: 9px;
+  background: #fff;
+  border: 0;
+  color: #4e7169;
+  text-align: left;
+  padding: 3px 0;
+  font: 9px "DM Mono";
+  cursor: pointer;
+}
+.scores {
+  background: #f8faf8;
+  border: 1px solid #e4ebe6;
+  border-radius: 5px;
+  padding: 5px 9px;
+}
+.scores div {
+  display: grid;
+  grid-template-columns: 1fr 1fr 35px;
+  align-items: center;
+  border-bottom: 1px solid #e8eeea;
+  padding: 6px 0;
+  font-size: 9px;
+}
+.scores div:last-child {
+  border: 0;
+}
+.scores span {
+  color: #71827d;
+  font-size: 8px;
+}
+.scores em {
+  font: 9px "DM Mono";
+  font-style: normal;
+  color: #24775f;
+  text-align: right;
+}
+.scores .rejected {
+  opacity: 0.45;
+}
+.scores .rejected em {
+  color: #7d8985;
+}
+@media (max-width: 650px) {
+  .rolebar {
+    margin-left: 5%;
+    margin-right: 5%;
+  }
+  .roledata {
+    display: none;
+  }
+  .rolebar button {
+    font-size: 8px;
+    margin-left: auto;
+  }
+  .maphud {
+    display: none;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f5f1;
+  color: #132525;
+  font-family: Manrope, Arial, sans-serif;
+}
+main {
+  max-width: 1500px;
+  margin: auto;
+  background: #f7f8f5;
+  min-height: 100vh;
+}
+nav {
+  height: 82px;
+  border-bottom: 1px solid #dce1dd;
+  display: flex;
+  align-items: center;
+  padding: 0 4.4%;
+  gap: 48px;
+  background: #fbfcfa;
+}
+.brand {
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -1.3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand > span:nth-child(2) > span {
+  color: #ef5a4f;
+}
+.brand small {
+  font: 8px "DM Mono";
+  letter-spacing: 1.5px;
+  color: #70817e;
+  margin-left: 4px;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #f0544c;
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+}
+.navlinks {
+  display: flex;
+  gap: 25px;
+  margin-left: auto;
+}
+.navlinks button {
+  border: 0;
+  background: none;
+  font: 600 12px Manrope;
+  color: #74817f;
+  cursor: pointer;
+}
+.navlinks .active {
+  color: #163231;
+  border-bottom: 2px solid #ec5b51;
+  padding-bottom: 7px;
+}
+.live {
+  font: 10px "DM Mono";
+  color: #426963;
+  border: 1px solid #b9d1c9;
+  padding: 8px 10px;
+  border-radius: 30px;
+}
+.live i,
+.pulse {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #28a273;
+  margin-right: 6px;
+  box-shadow: 0 0 0 4px #daf0e7;
+}
+.hero {
+  background: #143a37;
+  color: white;
+  padding: 49px 4.4% 42px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  min-height: 258px;
+  background-image: radial-gradient(
+    circle at 85% 10%,
+    #276056 0,
+    transparent 28%
+  );
+}
+.eyebrow,
+.panel p {
+  font: 10px "DM Mono";
+  letter-spacing: 1.15px;
+  color: #688d86;
+  margin: 0 0 10px;
+}
+.hero .eyebrow {
+  color: #83b7ab;
+}
+.hero h1 {
+  font-size: 42px;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -2px;
+}
+.hero em {
+  font-family: "Playfair Display";
+  color: #9cd0bf;
+}
+.sub {
+  max-width: 530px;
+  color: #c0d6d0;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+.metrics {
+  display: flex;
+  gap: 41px;
+  padding-bottom: 3px;
+}
+.metrics div {
+  display: grid;
+  gap: 6px;
+}
+.metrics b {
+  font-size: 22px;
+  letter-spacing: -1px;
+}
+.metrics span {
+  font: 8px "DM Mono";
+  color: #9ec2b9;
+}
+.statusbar {
+  height: 44px;
+  padding: 0 4.4%;
+  display: flex;
+  align-items: center;
+  font: 11px "DM Mono";
+  color: #315c55;
+  border-bottom: 1px solid #dce3df;
+  background: #edf5f0;
+}
+.api {
+  margin-left: auto;
+  font-size: 9px;
+  color: #708b84;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 300px 1fr 330px;
+  gap: 16px;
+  padding: 22px 4.4%;
+}
+.panel {
+  background: #fff;
+  border: 1px solid #dce3df;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px #15342c08;
+}
+.request,
+.dispatch {
+  padding: 21px;
+}
+.panelhead,
+.maphead,
+.flowhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.panel h2 {
+  font-size: 16px;
+  letter-spacing: -0.5px;
+  margin: 0;
+  color: #1b3532;
+}
+.secure,
+.tag {
+  font: 9px "DM Mono";
+  padding: 5px 7px;
+  border-radius: 4px;
+  background: #f0f4f1;
+  color: #607c75;
+}
+.tag.success {
+  color: #16865e;
+  background: #e1f2eb;
+}
+label {
+  display: block;
+  font: 9px "DM Mono";
+  color: #6a7e79;
+  letter-spacing: 0.7px;
+  margin-top: 20px;
+}
+select {
+  width: 100%;
+  appearance: none;
+  background: #f7f9f7;
+  border: 1px solid #e0e7e2;
+  padding: 11px;
+  border-radius: 5px;
+  color: #2d4743;
+  font: 11px Manrope;
+  margin-top: 7px;
+}
+.chips {
+  display: flex;
+  gap: 6px;
+  margin-top: 7px;
+}
+.chips button {
+  font: 9px "DM Mono";
+  padding: 8px 8px;
+  border-radius: 4px;
+  border: 1px solid #dce5e0;
+  background: #fff;
+  color: #71827e;
+}
+.chips .chosen {
+  color: #c24740;
+  background: #fff0ee;
+  border-color: #f5b5b0;
+}
+.location {
+  display: flex;
+  gap: 10px;
+  background: #eef6f1;
+  margin-top: 18px;
+  padding: 11px;
+  border-radius: 5px;
+  color: #2b7661;
+}
+.location b,
+.location small {
+  display: block;
+  font-size: 10px;
+}
+.location small {
+  font: 9px "DM Mono";
+  color: #778f88;
+  margin-top: 4px;
+}
+.requestbtn,
+.accept {
+  border: 0;
+  width: 100%;
+  border-radius: 5px;
+  background: #e9554c;
+  color: #fff;
+  font: 700 11px Manrope;
+  letter-spacing: 0.4px;
+  padding: 14px;
+  margin-top: 18px;
+  cursor: pointer;
+}
+.requestbtn span {
+  float: right;
+  font-size: 17px;
+  line-height: 10px;
+}
+.note {
+  text-align: center;
+  font: 9px "DM Mono"; 
+  /* !important; */
+  color: #899793 ;
+  /* !important; */
+  margin-top: 12px ;
+  /* !important; */
+}
+.map {
+  overflow: hidden;
+}
+.maphead {
+  padding: 20px 22px 14px;
+}
+.legend {
+  display: flex;
+  gap: 10px;
+  font: 9px "DM Mono";
+  color: #71817c;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.amb {
+  background: #35967b;
+}
+.emergency {
+  background: #ed564e;
+}
+.hospital {
+  background: #4386a5;
+}
+.mapfield {
+  height: 324px;
+  position: relative;
+  overflow: hidden;
+  background: #e5eee6;
+  background-image:
+    linear-gradient(
+      35deg,
+      transparent 48%,
+      #cfddce 49%,
+      #cfddce 51%,
+      transparent 52%
+    ),
+    linear-gradient(
+      110deg,
+      transparent 45%,
+      #d5e1d4 46%,
+      #d5e1d4 48%,
+      transparent 49%
+    );
+}
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#d8e3d850 1px, transparent 1px),
+    linear-gradient(90deg, #d8e3d850 1px, transparent 1px);
+  background-size: 35px 35px;
+}
+.route {
+  position: absolute;
+  width: 60%;
+  height: 45%;
+  left: 24%;
+  top: 30%;
+  border: 4px solid transparent;
+  border-top-color: #e85249;
+  border-right-color: #e85249;
+  border-radius: 0 35px 0 0;
+  transform: rotate(-11deg);
+  filter: drop-shadow(0 1px 1px #a3363070);
+}
+.route.alternate {
+  border-top-color: #e85249;
+  border-right-color: transparent;
+  border-bottom-color: #e85249;
+  transform: rotate(6deg);
+  top: 27%;
+}
+.route.ghost {
+  border: 2px dashed #a8b5ad;
+  width: 56%;
+  height: 40%;
+  left: 26%;
+  top: 38%;
+  transform: rotate(4deg);
+}
+.pin {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font: 8px "DM Mono";
+  color: #35534e;
+}
+.pin span {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #35967b;
+  border: 3px solid #dcf0e8;
+  box-shadow: 0 2px 4px #234;
+}
+.pin b {
+  background: #fff;
+  padding: 3px 4px;
+  margin-top: 2px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.vehicle.selected span {
+  background: #e95149;
+  border-color: #ffd4d0;
+  animation: ping 1.5s infinite;
+}
+.crisis span {
+  background: #e95149;
+  border-color: #ffd3cf;
+}
+.hosp span {
+  background: #4386a5;
+  border-color: #d6edf6;
+}
+.block {
+  position: absolute;
+  z-index: 4;
+  color: #fff;
+  background: #d94c45;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 16px;
+  text-align: center;
+  box-shadow: 0 0 0 4px #fdd5d1;
+}
+.block small {
+  position: absolute;
+  color: #a53b35;
+  background: #fff;
+  padding: 4px;
+  font: 8px "DM Mono";
+  left: 13px;
+  top: 15px;
+  width: 68px;
+}
+.scale {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  font: 8px "DM Mono";
+  color: #617872;
+  border-bottom: 2px solid #617872;
+  width: 35px;
+}
+.mapfoot {
+  border-top: 1px solid #e5ebe7;
+  padding: 11px 20px;
+  display: flex;
+  justify-content: space-between;
+  font: 9px "DM Mono";
+  color: #7b8c87;
+}
+.mapfoot b {
+  color: #28a273;
+}
+.empty {
+  text-align: center;
+  padding: 55px 10px;
+  color: #70817e;
+}
+.empty div {
+  font-size: 31px;
+  color: #c7d5ce;
+}
+.empty b {
+  display: block;
+  font-size: 13px;
+  margin-top: 8px;
+}
+.empty p {
+  font: 10px/1.6 Manrope;
+  color: #8c9a95;
+  margin-top: 8px;
+}
+.assignment {
+  background: #edf6f1;
+  border: 1px solid #d5eadd;
+  border-radius: 6px;
+  padding: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+.ambulanceicon {
+  background: #398c75;
+  color: #fff;
+  padding: 10px;
+  border-radius: 6px;
+}
+.assignment p,
+.hospitalcard p {
+  margin: 0 0 3px;
+  font-size: 8px;
+}
+.assignment h3 {
+  font-size: 16px;
+  margin: 0;
+}
+.assignment h3 span {
+  font: 9px "DM Mono";
+  background: #bde4d5;
+  color: #23715d;
+  padding: 3px;
+}
+.assignment small,
+.hospitalcard small {
+  font-size: 9px;
+  color: #73847f;
+}
+.assignment > strong {
+  margin-left: auto;
+  font-size: 17px;
+}
+.assignment > strong small {
+  display: block;
+  font: 7px "DM Mono";
+  text-align: right;
+}
+.hospitalcard {
+  display: flex;
+  gap: 10px;
+  margin-top: 13px;
+  border-bottom: 1px solid #edf0ed;
+  padding: 0 4px 15px;
+}
+.hospitalcard > span {
+  color: #4386a5;
+  font-size: 20px;
+}
+.hospitalcard b {
+  display: block;
+  font-size: 11px;
+}
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  font: 7px "DM Mono";
+  color: #9aa6a2;
+}
+.progress span {
+  width: 39px;
+  text-align: center;
+}
+.progress .done {
+  color: #289b75;
+}
+.progress i {
+  height: 1px;
+  background: #dce3df;
+  flex: 1;
+}
+.accept {
+  background: #237b65;
+  margin-top: 15px;
+  font-size: 9px;
+}
+.lower {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 16px;
+  padding: 0 4.4% 26px;
+}
+.flow,
+.simulator {
+  padding: 21px;
+}
+.flowhead span {
+  font: 8px "DM Mono";
+  background: #eef4ef;
+  color: #527a70;
+  padding: 5px;
+}
+.flowitem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid #edf1ee;
+  padding: 11px 0;
+  opacity: 0.35;
+}
+.flowitem.show {
+  opacity: 1;
+}
+.flowitem > b {
+  font: 10px "DM Mono";
+  color: #84948f;
+}
+.flowitem strong,
+.flowitem small {
+  display: block;
+  font-size: 11px;
+}
+.flowitem small {
+  font-size: 9px;
+  color: #82918d;
+  margin-top: 2px;
+}
+.flowitem i {
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e3f3eb;
+  color: #1c966b;
+  font-style: normal;
+  text-align: center;
+  font-size: 11px;
+}
+.simulator .muted {
+  font: 10px/1.6 Manrope;
+  color: #7b8985;
+  margin: 10px 0;
+}
+.road {
+  display: flex;
+  align-items: center;
+  margin-top: 19px;
+}
+.road span {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  background: #d8ebe3;
+  color: #26775f;
+  border-radius: 50%;
+  font: 9px "DM Mono";
+}
+.road i {
+  height: 2px;
+  background: #5d998a;
+  flex: 1;
+}
+.road i.closed {
+  background: #e3554d;
+  height: 4px;
+  position: relative;
+}
+.road i.closed:after {
+  content: "×";
+  position: absolute;
+  color: #fff;
+  right: 42%;
+  top: -8px;
+  background: #e3554d;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  text-align: center;
+}
+.simulator button {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #efaaa5;
+  color: #c1443d;
+  background: #fff7f6;
+  border-radius: 4px;
+  font: 9px "DM Mono";
+  cursor: pointer;
+}
+footer {
+  padding: 20px 4.4%;
+  font: 9px "DM Mono";
+  letter-spacing: 0.8px;
+  color: #7f8c88;
+  border-top: 1px solid #dce4df;
+}
+footer span {
+  color: #ec5a51;
+  padding: 0 8px;
+}
+@keyframes ping {
+  50% {
+    box-shadow: 0 0 0 8px #e9504930;
+  }
+}
+@media (max-width: 950px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .metrics {
+    display: none;
+  }
+  .lower {
+    grid-template-columns: 1fr;
+  }
+  .navlinks {
+    display: none;
+  }
+  .hero {
+    min-height: 210px;
+  }
+  .map {
+    order: -1;
+  }
+}
+@media (max-width: 520px) {
+  nav {
+    padding: 0 5%;
+  }
+  .brand small,
+  .live {
+    display: none;
+  }
+  .hero {
+    padding: 35px 5%;
+  }
+  .hero h1 {
+    font-size: 34px;
+  }
+  .workspace,
+  .lower {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+  .legend {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   AI Buildathon Presentation Enhancements & Tactical Map Styling
+   ========================================================================== */
+
+/* Buildathon Pitch Demo Header Button */
+.nav-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.demo-btn {
+  background: linear-gradient(135deg, #ef5a4f 0%, #c4382e 100%);
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font: 700 10px "DM Mono", monospace;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(239, 90, 79, 0.35);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.demo-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(239, 90, 79, 0.45);
+}
+
+.demo-btn.running {
+  background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+  animation: demoPulse 1.5s infinite;
+}
+
+@keyframes demoPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+  50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+}
+
+/* Green Corridor Smart AI Badge */
+.corridor-badge {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #ebf7f3;
+  border: 1px solid #bce6d8;
+  border-radius: 6px;
+  padding: 9px 11px;
+  margin-top: 10px;
+}
+
+.corridor-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px #a7f3d0;
+  animation: pulseGreen 1.5s infinite;
+}
+
+@keyframes pulseGreen {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.7; }
+}
+
+.corridor-badge b {
+  display: block;
+  font: 9px "DM Mono", monospace;
+  color: #065f46;
+}
+
+.corridor-badge small {
+  display: block;
+  font-size: 9px;
+  color: #047857;
+  margin-top: 1px;
+}
+
+/* Floating Map Toolbox Controls */
+.map-tools {
+  position: absolute;
+  top: 13px;
+  right: 15px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.tool-group {
+  display: flex;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.tool-group button {
+  border: none;
+  background: transparent;
+  padding: 6px 10px;
+  font: 700 9px "DM Mono", monospace;
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border-right: 1px solid #e5e7eb;
+}
+
+.tool-group button:last-child {
+  border-right: none;
+}
+
+.tool-group button:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.tool-group button.active {
+  background: #143a37;
+  color: #ffffff;
+}
+
+.audio-btn {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font: 700 9px "DM Mono", monospace;
+  color: #374151;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.audio-btn.on {
+  border-color: #059669;
+  color: #059669;
+  background: #ecfdf5;
+}
+
+/* Tactical Dark Mode Map Theme */
+.mode-dark .mapfield,
+.mode-dark .citymap {
+  background: #0f172a !important;
+}
+
+.mode-dark .blocks path {
+  fill: #1e293b;
+  stroke: #334155;
+}
+
+.mode-dark .park {
+  fill: #064e3b;
+  stroke: #047857;
+}
+
+.mode-dark .roadgrid path {
+  stroke: #1e293b;
+  filter: none;
+}
+
+.mode-dark .avenues path {
+  stroke: #334155;
+  filter: none;
+}
+
+.mode-dark .neighborhood,
+.mode-dark .street {
+  color: #64748b;
+  background: rgba(15, 23, 42, 0.8);
+}
+
+/* Traffic Heatmap Overlay Lines */
+.traffic-clear {
+  fill: none;
+  stroke: #10b981;
+  stroke-width: 3.5;
+  opacity: 0.6;
+}
+
+.traffic-moderate {
+  fill: none;
+  stroke: #f59e0b;
+  stroke-width: 4;
+  opacity: 0.7;
+}
+
+.traffic-heavy {
+  fill: none;
+  stroke: #ef4444;
+  stroke-width: 4.5;
+  opacity: 0.8;
+  stroke-dasharray: 4 2;
+  animation: trafficFlow 2s linear infinite;
+}
+
+@keyframes trafficFlow {
+  to { stroke-dashoffset: -12; }
+}
+
+/* Alternate Route Overlay */
+.alternate-path {
+  fill: none;
+  stroke: #f59e0b;
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+  opacity: 0.85;
+}
+
+/* Floating Telematics Inspection Card */
+.telematics-popup {
+  position: absolute;
+  top: 60px;
+  left: 20px;
+  z-index: 20;
+  width: 250px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  animation: popupSlide 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popupSlide {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.popup-head {
+  background: #143a37;
+  color: #ffffff;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.popup-head h4 {
+  margin: 0;
+  font-size: 11px;
+  font-family: "DM Mono", monospace;
+}
+
+.popup-head p {
+  margin: 2px 0 0;
+  font-size: 9px;
+  color: #94a3b8;
+}
+
+.popup-head button {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.popup-head button:hover {
+  color: #ffffff;
+}
+
+.popup-body {
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.popup-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  border-bottom: 1px dashed #f1f5f9;
+  padding-bottom: 4px;
+}
+
+.popup-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.popup-row span {
+  color: #64748b;
+}
+
+.popup-row b {
+  color: #0f172a;
+  text-align: right;
+  max-width: 140px;
+}
+
+/* Radar & Siren Pulse Animations */
+.radar-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #ef4444;
+  animation: radarWave 1.8s infinite ease-out;
+  pointer-events: none;
+}
+
+@keyframes radarWave {
+  0% { width: 14px; height: 14px; opacity: 1; }
+  100% { width: 44px; height: 44px; opacity: 0; }
+}
+
+.siren-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.25);
+  animation: sirenWave 1.2s infinite ease-out;
+  pointer-events: none;
+}
+
+@keyframes sirenWave {
+  0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+}
+
+/* ==========================================================================
+   Realistic Map Elements & Traffic-Aware Routing Styles
+   ========================================================================== */
+
+/* Water body */
+.water {
+  fill: #b8d8e8;
+  opacity: 0.7;
+}
+
+.water-shimmer {
+  fill: none;
+  stroke: #a0cfe0;
+  stroke-width: 0.4;
+  opacity: 0.5;
+  stroke-dasharray: 3 2;
+  animation: shimmerFlow 4s linear infinite;
+}
+
+.water-shimmer.delay {
+  animation-delay: 2s;
+  stroke: #90c5d8;
+  opacity: 0.35;
+}
+
+@keyframes shimmerFlow {
+  to { stroke-dashoffset: -20; }
+}
+
+/* Dark mode water */
+.mode-dark .water { fill: #0c4a6e; opacity: 0.6; }
+.mode-dark .water-shimmer { stroke: #1e6d9e; }
+
+/* Park trees */
+.park-tree {
+  fill: #8fbc8f;
+  opacity: 0.7;
+}
+
+.mode-dark .park-tree { fill: #2d6b4f; }
+
+/* Detailed buildings layer */
+.buildings-detail rect {
+  fill: #e0e8df;
+  stroke: #c5d0c5;
+  stroke-width: 0.2;
+}
+
+.mode-dark .buildings-detail rect {
+  fill: #1e293b;
+  stroke: #334155;
+}
+
+/* Roundabouts */
+.roundabout {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1;
+  filter: drop-shadow(0 0.5px 0 #aebbae);
+}
+
+.roundabout-inner {
+  fill: #a8c7a0;
+}
+
+.mode-dark .roundabout { stroke: #475569; }
+.mode-dark .roundabout-inner { fill: #1a3a2a; }
+
+/* Ghost route — faded direct path comparison */
+.ghost-route {
+  fill: none;
+  stroke: #94a3b8;
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3;
+  opacity: 0.4;
+}
+
+/* A* graph node labels in traffic mode */
+.node-label {
+  font-family: "DM Mono", monospace;
+  font-size: 2.8px;
+  fill: #1e293b;
+  font-weight: 700;
+}
+
+.mode-dark .node-label { fill: #e2e8f0; }
+
+/* Landmark labels */
+.landmark {
+  position: absolute;
+  z-index: 1;
+  font: 7px Manrope;
+  color: #6b7b76;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 1px 4px;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.lm1 { top: 8%; left: 22%; }
+.lm2 { top: 36%; right: 6%; }
+.lm3 { bottom: 8%; left: 30%; font-size: 6px; color: #4a90a4; }
+
+.mode-dark .landmark {
+  background: rgba(15, 23, 42, 0.75);
+  color: #64748b;
+}
+
+/* Additional street label */
+.s3 {
+  left: 32%;
+  top: 56%;
+  font-size: 6px;
+  color: #7ba899;
+}
+
+/* Route card "time saved" badge */
+.routecard-saved {
+  display: block;
+  font: 700 8px "DM Mono", monospace;
+  color: #10b981;
+  margin-top: 3px;
+  letter-spacing: 0.3px;
+}
+
+/* ==========================================================================
+   Traffic Status Table & Simulator Buttons
+   ========================================================================== */
+
+.traffic-table {
+  margin-top: 14px;
+  border: 1px solid #e4ebe6;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.traffic-table-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: #f0f4f2;
+  font: 700 8px "DM Mono", monospace;
+  color: #4b5e59;
+  letter-spacing: 0.5px;
+}
+
+.traffic-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 10px;
+  font: 9px Manrope;
+  border-top: 1px solid #edf1ee;
+}
+
+.traffic-row span:first-child {
+  color: #3b4e49;
+  font-weight: 600;
+}
+
+.traffic-pill {
+  font: 700 7px "DM Mono", monospace;
+  padding: 2px 7px;
+  border-radius: 10px;
+  letter-spacing: 0.4px;
+}
+
+.traffic-clear .traffic-pill {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.traffic-moderate .traffic-pill {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.traffic-heavy .traffic-pill {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.sim-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.sim-buttons button {
+  flex: 1;
+}
+
+.sim-buttons button.traffic-active {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #16a34a;
+}
+
+/* ==========================================================================
+   RAZORPAY AI BUILDATHON ENHANCEMENTS
+   ========================================================================== */
+
+/* -- AI Engine Badge -- */
+.ai-engine-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 9px "DM Mono";
+  letter-spacing: 0.8px;
+  color: #10b981;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+.ai-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  display: inline-block;
+  box-shadow: 0 0 0 4px #d1fae5;
+  animation: aiPulse 2s infinite;
+}
+@keyframes aiPulse {
+  0%, 100% { box-shadow: 0 0 0 0 #d1fae5; }
+  50% { box-shadow: 0 0 0 6px rgba(16,185,129,0); }
+}
+
+/* -- Hero Proof Chips -- */
+.hero-left { max-width: 580px; }
+.hero-proof-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 18px;
+}
+.proof-chip {
+  font: 700 9px "DM Mono";
+  letter-spacing: 0.5px;
+  color: #10b981;
+  background: rgba(16,185,129,0.12);
+  border: 1px solid rgba(16,185,129,0.3);
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+/* -- Impact Banner -- */
+.impact-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: #0f172a;
+  padding: 26px 4.4%;
+  gap: 20px;
+}
+.impact-stat {
+  text-align: center;
+  display: grid;
+  gap: 6px;
+}
+.impact-num {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: #f1f5f9;
+  display: block;
+}
+.impact-highlight .impact-num {
+  color: #10b981;
+}
+.impact-label {
+  font: 8px "DM Mono";
+  letter-spacing: 0.8px;
+  color: #64748b;
+  line-height: 1.5;
+}
+.impact-divider {
+  width: 1px;
+  height: 50px;
+  background: #1e293b;
+}
+@media (max-width: 700px) {
+  .impact-banner { flex-wrap: wrap; }
+  .impact-divider { display: none; }
+}
+
+/* -- How It Works Section -- */
+.how-it-works {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr 1fr 1fr;
+  align-items: center;
+  gap: 0;
+  padding: 28px 4.4%;
+  background: #f8faf6;
+  border-bottom: 1px solid #dce3df;
+}
+.hiw-title {
+  font: 700 11px "DM Mono";
+  letter-spacing: 0.8px;
+  color: #527a70;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  padding-right: 28px;
+  border-right: 1px solid #d5e0d8;
+  margin-right: 28px;
+}
+.hiw-step {
+  padding: 18px 22px;
+  border-left: 1px solid #e0eae2;
+  display: grid;
+  gap: 4px;
+  transition: background 0.2s;
+}
+.hiw-step:hover { background: #fff; }
+.hiw-icon { font-size: 22px; margin-bottom: 4px; }
+.hiw-num {
+  font: 10px "DM Mono";
+  color: #e85249;
+  letter-spacing: 1px;
+}
+.hiw-step b { font-size: 12px; color: #1b3532; }
+.hiw-step p { font: 10px/1.55 Manrope; color: #7a8b87; margin: 0; }
+@media (max-width: 800px) {
+  .how-it-works { grid-template-columns: 1fr 1fr; }
+  .hiw-title { display: none; }
+}
+
+/* -- AI Triage Panel -- */
+.triage-section { margin-top: 16px; }
+.triage-toggle {
+  width: 100%;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #10b981;
+  border: 1px solid #10b981;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font: 700 9px "DM Mono";
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+}
+.triage-toggle:hover { background: #1e293b; }
+.triage-body {
+  background: #f8fffe;
+  border: 1px solid #d1fae5;
+  border-radius: 0 0 6px 6px;
+  border-top: none;
+  padding: 12px;
+}
+.triage-hint {
+  font: 8px "DM Mono";
+  color: #64748b;
+  margin: 0 0 8px;
+  letter-spacing: 0.5px;
+}
+.symptom-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.symptom-chip {
+  font: 600 9px Manrope;
+  padding: 5px 9px;
+  border-radius: 4px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.symptom-chip:hover { border-color: #10b981; color: #065f46; }
+.symptom-chip.selected {
+  background: #10b981;
+  color: #fff;
+  border-color: #10b981;
+  font-weight: 700;
+}
+.triage-classify-btn {
+  width: 100%;
+  background: #10b981;
+  color: #fff;
+  border: none;
+  padding: 9px;
+  border-radius: 5px;
+  font: 700 9px "DM Mono";
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.triage-classify-btn:hover { background: #059669; }
+.triage-classify-btn:disabled { background: #d1d5db; cursor: not-allowed; }
+.triage-result {
+  margin-top: 10px;
+  background: #fff;
+  border: 1px solid #d1fae5;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.triage-result-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #ecfdf5;
+  border-bottom: 1px solid #d1fae5;
+}
+.triage-result-header b { font-size: 10px; color: #1b3532; flex: 1; }
+.triage-badge {
+  font: 700 8px "DM Mono";
+  padding: 3px 6px;
+  border-radius: 3px;
+}
+.pri-critical { background: #fee2e2; color: #b91c1c; }
+.pri-high { background: #fef3c7; color: #92400e; }
+.pri-low { background: #f0fdf4; color: #166534; }
+.triage-cap {
+  font: 700 7px "DM Mono";
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+.triage-reasoning { padding: 8px 10px; }
+.triage-reasoning-title {
+  font: 700 7px "DM Mono";
+  color: #6b7280;
+  letter-spacing: 0.8px;
+  margin: 0 0 6px;
+}
+.triage-step {
+  display: grid;
+  gap: 2px;
+  padding: 4px 0;
+  border-top: 1px solid #f3f4f6;
+}
+.triage-step-sym {
+  font: 700 9px Manrope;
+  color: #374151;
+}
+.triage-step-reason {
+  font: 9px Manrope;
+  color: #6b7280;
+  line-height: 1.4;
+}
+.triage-applied {
+  font: 700 8px "DM Mono";
+  color: #10b981;
+  padding: 6px 10px;
+  margin: 0;
+  background: #ecfdf5;
+  border-top: 1px solid #d1fae5;
+}
+
+/* -- Multi-Hospital Network Panel -- */
+.hospital-net-section { margin-top: 13px; }
+.hospital-net {
+  background: #f8faf8;
+  border: 1px solid #e0ebe2;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+.hospital-net-card {
+  padding: 10px 11px;
+  border-bottom: 1px solid #edf0ed;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.hospital-net-card:last-child { border-bottom: none; }
+.hospital-net-card:hover { background: #f0f7f1; }
+.hospital-net-card.hn-selected { background: #e8f5ee; border-left: 3px solid #10b981; }
+.hn-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 5px;
+}
+.hn-name {
+  display: block;
+  font-size: 10px;
+  color: #1b3532;
+  margin-bottom: 2px;
+}
+.hn-type {
+  font: 8px "DM Mono";
+  color: #7a8b87;
+}
+.hn-score {
+  font: 700 14px "DM Mono";
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+.score-good { color: #10b981; background: #d1fae5; }
+.score-ok { color: #f59e0b; background: #fef3c7; }
+.score-low { color: #ef4444; background: #fee2e2; }
+.hn-stats {
+  display: flex;
+  gap: 12px;
+  font: 8px Manrope;
+  color: #6b7280;
+  margin-bottom: 5px;
+}
+.hn-stats b { color: #1b3532; }
+.hn-load-bar {
+  height: 4px;
+  background: #e5e7eb;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+.hn-load-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+.hn-load-label {
+  font: 7px "DM Mono";
+  color: #9ca3af;
+}
+.hn-selected-badge {
+  display: inline-block;
+  margin-top: 4px;
+  font: 700 7px "DM Mono";
+  color: #10b981;
+  letter-spacing: 0.5px;
+}
+
+/* -- Razorpay Payment Settlement -- */
+.payment-section {
+  background: linear-gradient(135deg, #0f172a 0%, #1a2744 100%);
+  padding: 32px 4.4%;
+  margin: 0;
+}
+.payment-inner {
+  max-width: 900px;
+  margin: auto;
+}
+.payment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.payment-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.rzp-logo { font-size: 18px; }
+.rzp-label {
+  font: 700 9px "DM Mono";
+  letter-spacing: 1px;
+  color: #3b82f6;
+}
+.payment-title {
+  font-size: 22px;
+  color: #f1f5f9;
+  margin: 0 0 4px;
+  letter-spacing: -0.5px;
+}
+.payment-subtitle {
+  font: 10px "DM Mono";
+  color: #64748b;
+  margin: 0;
+}
+.payment-btn {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #fff;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 8px;
+  font: 700 12px Manrope;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(59,130,246,0.4);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.payment-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(59,130,246,0.5);
+}
+.payment-success-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #10b981;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font: 700 10px "DM Mono";
+  letter-spacing: 0.5px;
+}
+.payment-success-badge span { font-size: 16px; }
+.payment-body {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.payment-breakdown { padding: 16px 20px; }
+.pb-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-size: 11px;
+  color: #94a3b8;
+}
+.pb-row:last-child { border-bottom: none; }
+.pb-row b { color: #f1f5f9; font-weight: 700; }
+.pb-total {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 2px solid rgba(255,255,255,0.15) !important;
+  font: 700 13px Manrope;
+  color: #f1f5f9 !important;
+}
+.pb-total b { font-size: 16px; color: #10b981 !important; }
+.payment-receipt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: rgba(16,185,129,0.1);
+  border-top: 1px solid rgba(16,185,129,0.2);
+}
+.receipt-check {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #10b981;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.payment-receipt b { display: block; color: #10b981; font-size: 12px; }
+.payment-receipt small { font: 9px Manrope; color: #6b7280; }
+.payment-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font: 8px "DM Mono";
+  color: #475569;
+}
