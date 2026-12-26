@@ -1,83 +1,78 @@
-﻿# ResQRoute: The Infrastructure Emergencies Deserve 🚑
+# CareNavigator
 
-<div align="center">
-  <h3>Built for the Razorpay AI Buildathon (Open Track)</h3>
-  <p>An end-to-end AI dispatch layer connecting citizens, ambulances, and hospitals in real-time.</p>
-</div>
+**Problem Statement 03 · A voice-first agentic healthcare coordination system**
 
----
+CareNavigator would let patients find a service, book or reschedule a visit, hear clinic instructions and set reminders in their preferred language.
 
-## 🚨 The Problem: 847 Lives Lost Every Day
+> [!IMPORTANT]
+> **CareNavigator is a proposal.** The [runnable demo](#run-the-existing-resqroute-demo) is **ResQRoute**, an emergency dispatch simulation built for the Razorpay AI Buildathon. All CareNavigator workflows below are planned.
 
-India loses **847+ lives every single day** due to delayed emergency medical response. The average ambulance arrival time is **22 minutes**—nearly 3x the global standard of 8 minutes. 
+## Why coordination matters
 
-The root cause is not a shortage of ambulances or hospitals. **The problem is a complete lack of integration.**
+When a clinic moves a visit, the reminder may still point to the old date. CareNavigator would check the appointment and the reminder separately, so the patient knows exactly what changed.
 
-Currently, emergency response operates in silos:
-1. **Manual Dispatch:** Dispatchers guess the severity over the phone and manually call drivers.
-2. **Traffic Delays:** Ambulances navigate blindly and get stuck in urban congestion.
-3. **Fatal Secondary Transfers:** Ambulances rush patients to the nearest hospital, only to find out they lack the required life-saving machinery (like ventilators or ICU beds). This forces a secondary transfer, which wastes critical time and often leads to death.
-4. **Broken Billing:** Emergency transport billing is manual, disputed, and stressful.
+## A proposed conversation
 
----
+> **Patient** — “Meri Friday wali eye clinic appointment Monday subah 10 baje shift kar do. Ek din pehle SMS bhi bhej dena.”
+>
+> *“Move my Friday eye clinic appointment to Monday at 10 AM. Send me a text the day before.”*
 
-## 💡 The Solution: ResQRoute
+After verifying the patient's identity and checking the calendar, the assistant would continue in Hinglish.
 
-ResQRoute is a centralized, AI-driven dispatch layer that integrates all stakeholders in real-time. Our goal is to cut the 22-minute response time down to **under 7 minutes**.
+> **CareNavigator** — “Monday ko 10 baje ka slot full hai. 10:30 ya 11 baje chalega?”
+>
+> **Patient** — “10:30 theek hai.”
+>
+> **CareNavigator** — “Friday, 8 January ki eye clinic appointment Monday, 11 January 2027 ko subah 10:30 baje kar doon? Sunday ko isi time aapke registered number par SMS bhej doon?”
+>
+> **Patient** — “Haan, dono kar do.”
 
-### 5 Pillars of ResQRoute:
+Suppose the clinic confirms the change but the reminder service times out.
 
-1. **🧠 AI Symptom Triage**
-   Instead of guessing, the dispatcher selects symptoms (e.g., Chest Pain, Difficulty Breathing). The AI instantly classifies the priority (CRITICAL) and the required vehicle capability (ICU). Crucially, it provides a transparent **Reasoning Trace** so dispatchers can trust the decision.
+> **CareNavigator** — “Monday, 11 January ko subah 10:30 baje aapki appointment confirm hai. SMS reminder schedule hua ya nahi, main abhi check kar rahi hoon.”
+>
+> *“Your appointment is confirmed for Monday, 11 January at 10:30 AM. I’m still checking whether the SMS reminder was scheduled.”*
 
-2. **🚑 Smart A* Dispatch Engine**
-   Our deterministic A* routing engine scores every available ambulance in the city. It prioritizes the *required vehicle capability* over just raw distance, ensuring an ICU ambulance is sent for a cardiac arrest, rather than a closer Basic Life Support (BLS) van.
+## How the agents would work together
 
-3. **🏥 Smart Hospital Network (No Secondary Transfers)**
-   To prevent fatal secondary transfers, ResQRoute maintains real-time visibility into the hospital network. It looks at live ICU bed counts, ventilator availability, and capacity load. It automatically selects the optimal hospital that has the *exact machinery required* for the patient, and reserves the bed instantly. 
+The proposed prototype would use a simulated patient registry, clinic calendar, service directory and notification service. A coordinator would save the task ID, current step, consent, confirmed choices and tool references so patients could resume later.
 
-4. **🟢 Green Corridor Automation**
-   Dynamic rerouting! If a road is blocked or congested, the A* engine recalculates mid-journey to bypass traffic. Furthermore, it integrates with city infrastructure to override traffic signals to green along the active route.
+| Step | Responsible agent | Action in this example |
+| --- | --- | --- |
+| Understand | Conversation and intake | Identify both requests. Collect only the required patient details and verify identity through the clinic's approved process before accessing records. |
+| Plan | Coordinator | Find the existing visit. Make the reminder depend on a verified appointment change. |
+| Delegate | Appointment and information agents | Check openings, offer alternatives and retrieve the clinic's visit instructions. |
+| Execute | Appointment agent | Read back the clinic, date and time. Submit the change only after the patient confirms. |
+| Verify | Verification and reminder agents | Read back the new booking and check that the clinic released the old slot. Schedule the agreed SMS and verify its time and status. |
+| Re-plan | Coordinator | After a timeout, look up the reminder by request ID before retrying. Leave the verified booking intact and escalate unresolved failures to staff. |
 
-5. **💳 Razorpay Emergency Settlement**
-   The moment the patient is admitted safely, an automated Razorpay settlement is generated. The bill is itemized (transport + ICU equipment + infrastructure fee). One-click payment secures instant settlement for ambulance operators and paves the way for insurance pre-authorization.
+If the reminder lookup succeeds, the assistant could report **“SMS scheduled for Sunday, 10 January at 10:30 AM IST.”** Delivery would require a separate receipt.
 
----
+If someone else takes the selected slot, the assistant would preserve the original booking, check availability again and ask the patient to approve a new time.
 
-## 🛠️ Technical Implementation
+## Voice and text
 
-- **Frontend:** React.js, Vite, Vanilla CSS
-- **Routing Engine:** Custom Traffic-Aware A* Search Algorithm running client-side. The algorithm accepts a dynamic traffic multiplier graph to penalize congested edges.
-- **State Management:** Complex React state simulating real-time CRUD operations for hospital bed capacity, vehicle GPS tracking, and dispatch timelines.
-- **Visuals:** SVG-based geospatial command grid rendered dynamically without heavy mapping libraries.
+- Multilingual speech recognition would transcribe Hindi, English and mixed Hindi-English speech. Language detection would guide spoken replies through text-to-speech. Patients could type instead or correct a transcript.
+- The intake agent would ask patients to clarify uncertain names, dates and times. For new bookings, it would search an approved directory by service and location, check availability and ask for confirmation before booking.
 
----
+## Privacy and clinical boundaries
 
-## 🚀 How to Run Locally
+- Ask for consent before processing voice or scheduling notifications. Collect only the details the clinic requires. Discard raw audio by default.
+- Encrypt data in transit and at rest, restrict access by role and limit retention. Show patients their task history. Log confirmations, tool actions and outcomes for audit.
+- Share preparation instructions only from clinic-approved material. Identify the source and refer missing or conflicting guidance to staff.
+- Pause and involve a human for clinical questions, possible emergencies or unresolved ambiguity. Share only the context needed for handoff. **No diagnosis, prescriptions, treatment recommendations or autonomous emergency triage.** Qualified healthcare professionals make all clinical decisions.
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/resqroute.git
-   cd resqroute
-   ```
+## Run the existing ResQRoute demo
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+The current React and Vite app uses plain CSS, an SVG map and local React state. It simulates dispatch, traffic-aware A\* routing, hospital capacity and a Razorpay payment screen. Its rule-based symptom classifier belongs only to the original simulation and is outside CareNavigator's scope.
 
-3. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
+The demo requires Node.js and npm.
 
-4. **Open in Browser:**
-   Navigate to `http://localhost:5174` (or the port specified in your terminal).
+```bash
+git clone https://github.com/vishal-cody/ResqRoute.git
+cd ResqRoute
+npm install
+npm run dev
+```
 
-5. **Run the Pitch Demo:**
-   Click the **"▶ START AI PITCH DEMO"** button in the top navigation bar to watch a 35-second automated simulation of the entire workflow.
-
----
-
-## 🏆 Submission for Razorpay AI Buildathon
-This project was built to demonstrate a high-impact, real-world application of AI and payment infrastructure in the healthcare sector. No existing system in the world currently executes this end-to-end integration.
+Open the local URL printed by Vite and select **START AI PITCH DEMO** in the top navigation bar. The five-step simulation uses sample data. It does not contact emergency services, book appointments or process payments.
