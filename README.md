@@ -1,41 +1,48 @@
-# CareNavigator
+# ResQRoute
 
-**Problem Statement 03 · A voice-first agentic healthcare coordination system**
+**Our solution to CareNavigator (Problem Statement 03)**
 
-CareNavigator would let patients find a service, book or reschedule a visit, hear clinic instructions and set reminders in their preferred language.
+ResQRoute is a voice-first, agentic healthcare coordination system designed to help patients find services, manage appointments, understand clinic instructions and arrange reminders in their preferred language.
 
-> [!IMPORTANT]
-> **CareNavigator is a proposal.** The [runnable demo](#run-the-existing-resqroute-demo) is **ResQRoute**, an emergency dispatch simulation built for the Razorpay AI Buildathon. All CareNavigator workflows below are planned.
+[Patient walkthrough](#patient-walkthrough) · [Agent workflow](#agent-workflow) · [Run the demo](#run-the-demo)
 
-## Why coordination matters
+## The problem
 
-When a clinic moves a visit, the reminder may still point to the old date. CareNavigator would check the appointment and the reminder separately, so the patient knows exactly what changed.
+A patient reschedules a visit over the phone but gets a reminder for the old date. Which time should they trust?
 
-## A proposed conversation
+ResQRoute’s approach is to check the clinic calendar and the reminder service separately. That way, the patient can hear that their new appointment is confirmed even while the reminder is still pending.
+
+## Patient walkthrough
+
+In this example, a patient switches between Hindi and English to make two requests in one conversation.
 
 > **Patient** — “Meri Friday wali eye clinic appointment Monday subah 10 baje shift kar do. Ek din pehle SMS bhi bhej dena.”
 >
 > *“Move my Friday eye clinic appointment to Monday at 10 AM. Send me a text the day before.”*
 
-After verifying the patient's identity and checking the calendar, the assistant would continue in Hinglish.
+After the identity check, the clinic calendar shows that 10 AM is full.
 
-> **CareNavigator** — “Monday ko 10 baje ka slot full hai. 10:30 ya 11 baje chalega?”
+> **ResQRoute** — “Monday ko 10 baje ka slot full hai. 10:30 ya 11 baje chalega?”
 >
 > **Patient** — “10:30 theek hai.”
 >
-> **CareNavigator** — “Friday, 8 January ki eye clinic appointment Monday, 11 January 2027 ko subah 10:30 baje kar doon? Sunday ko isi time aapke registered number par SMS bhej doon?”
+> **ResQRoute** — “Friday, 8 January ki eye clinic appointment Monday, 11 January 2027 ko subah 10:30 baje kar doon? Sunday ko isi time aapke registered number par SMS bhej doon?”
 >
 > **Patient** — “Haan, dono kar do.”
 
-Suppose the clinic confirms the change but the reminder service times out.
+The clinic confirms the change, but the reminder service times out.
 
-> **CareNavigator** — “Monday, 11 January ko subah 10:30 baje aapki appointment confirm hai. SMS reminder schedule hua ya nahi, main abhi check kar rahi hoon.”
+> **ResQRoute** — “Monday, 11 January ko subah 10:30 baje aapki appointment confirm hai. SMS reminder schedule hua ya nahi, main abhi check kar rahi hoon.”
 >
 > *“Your appointment is confirmed for Monday, 11 January at 10:30 AM. I’m still checking whether the SMS reminder was scheduled.”*
 
-## How the agents would work together
+A second check finds the reminder using the original request ID.
 
-The proposed prototype would use a simulated patient registry, clinic calendar, service directory and notification service. A coordinator would save the task ID, current step, consent, confirmed choices and tool references so patients could resume later.
+> **ResQRoute** — “Sunday, 10 January ko subah 10:30 baje ke liye SMS reminder schedule ho gaya hai.”
+
+## Agent workflow
+
+The design uses a coordinator to delegate work to specialist agents. The tools in this example are a simulated patient registry, service directory, clinic calendar and notification service.
 
 | Step | Responsible agent | Action in this example |
 | --- | --- | --- |
@@ -43,17 +50,20 @@ The proposed prototype would use a simulated patient registry, clinic calendar, 
 | Plan | Coordinator | Find the existing visit. Make the reminder depend on a verified appointment change. |
 | Delegate | Appointment and information agents | Check openings, offer alternatives and retrieve the clinic's visit instructions. |
 | Execute | Appointment agent | Read back the clinic, date and time. Submit the change only after the patient confirms. |
-| Verify | Verification and reminder agents | Read back the new booking and check that the clinic released the old slot. Schedule the agreed SMS and verify its time and status. |
+| Verify | Verification and reminder agents | Check the new booking against the calendar and confirm release of the old slot. Schedule the agreed SMS and verify its time and status. |
 | Re-plan | Coordinator | After a timeout, look up the reminder by request ID before retrying. Leave the verified booking intact and escalate unresolved failures to staff. |
 
-If the reminder lookup succeeds, the assistant could report **“SMS scheduled for Sunday, 10 January at 10:30 AM IST.”** Delivery would require a separate receipt.
+Three rules keep the workflow consistent across interruptions and tool failures.
 
-If someone else takes the selected slot, the assistant would preserve the original booking, check availability again and ask the patient to approve a new time.
+- **Resume safely.** Save the task ID, current step, consent, confirmed choices and tool references. Verify identity before resuming a patient’s task.
+- **Reconfirm changes.** If someone else takes the selected slot, preserve the original booking, check availability again and ask the patient to approve a new time.
+- **Report verified outcomes.** A scheduling receipt confirms the reminder is queued. Wait for a delivery receipt before reporting it as delivered.
 
-## Voice and text
+## Voice and text design
 
-- Multilingual speech recognition would transcribe Hindi, English and mixed Hindi-English speech. Language detection would guide spoken replies through text-to-speech. Patients could type instead or correct a transcript.
-- The intake agent would ask patients to clarify uncertain names, dates and times. For new bookings, it would search an approved directory by service and location, check availability and ask for confirmation before booking.
+- **Language support.** Use multilingual speech recognition for Hindi, English and mixed Hindi-English speech. Detect the patient’s preferred language, let them correct the transcript and use text-to-speech for replies. Offer text input throughout.
+- **Service discovery.** Search an approved directory by requested service and location. Check opening times and appointment availability, then offer alternatives if the preferred slot is full.
+- **Confirmation.** Clarify uncertain names, dates or times. Read back the clinic, appointment details and reminder preferences before asking for explicit approval.
 
 ## Privacy and clinical boundaries
 
@@ -62,9 +72,11 @@ If someone else takes the selected slot, the assistant would preserve the origin
 - Share preparation instructions only from clinic-approved material. Identify the source and refer missing or conflicting guidance to staff.
 - Pause and involve a human for clinical questions, possible emergencies or unresolved ambiguity. Share only the context needed for handoff. **No diagnosis, prescriptions, treatment recommendations or autonomous emergency triage.** Qualified healthcare professionals make all clinical decisions.
 
-## Run the existing ResQRoute demo
+## Run the demo
 
-The current React and Vite app uses plain CSS, an SVG map and local React state. It simulates dispatch, traffic-aware A\* routing, hospital capacity and a Razorpay payment screen. Its rule-based symptom classifier belongs only to the original simulation and is outside CareNavigator's scope.
+The current ResQRoute build demonstrates coordination through a five-step ambulance dispatch simulation. It uses React, Vite, plain CSS, an SVG map and local state to show traffic-aware A\* routing, hospital capacity and a simulated Razorpay payment screen.
+
+The hands-on demo covers dispatch. The voice and appointment example above illustrates ResQRoute’s design for CareNavigator. The demo’s rule-based symptom classifier is outside the administrative workflow.
 
 The demo requires Node.js and npm.
 
