@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
+import CareNavigator from "./CareNavigator.jsx";
 
 const playAudioAlert = (type) => {
   try {
@@ -271,7 +272,7 @@ function App() {
         <div className="brand">
           <span className="mark">+</span>
           <span>ResQ<span>Route</span></span>
-          <small>RAZORPAY AI BUILDATHON</small>
+          <a className="care-return" href="#care">← Care assistant</a>
         </div>
         <div className="navlinks">
           <button className={tab === "command" ? "active" : ""} onClick={() => { triggerSound("click"); setTab("command"); }}>Command Center</button>
@@ -748,4 +749,13 @@ function App() {
   );
 }
 
-createRoot(document.getElementById("root")).render(<App />);
+const root = createRoot(document.getElementById("root"));
+function showDemo() {
+  const dispatch = window.location.hash === "#dispatch";
+  document.title = dispatch ? "ResQRoute · Dispatch demo" : "ResQRoute · Care assistant";
+  root.render(dispatch ? <App /> : <CareNavigator />);
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener("hashchange", showDemo);
+showDemo();
