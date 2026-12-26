@@ -7,18 +7,17 @@ const icons = {
   calendar: "M6 5h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V8q0-3 3-3ZM7 3v4m10-4v4M3 10h18",
   history: "M3 11a9 9 0 1 1 2.5 7.3M3 5v6h6m3-4v5l3 2",
   globe: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2q-8 10 0 20 8-10 0-20Z",
-  down: "m6 9 6 6 6-6", right: "m9 6 6 6-6 6", arrow: "M4 12h16m-7-7 7 7-7 7",
+  down: "m6 9 6 6 6-6", right: "m9 6 6 6-6 6",
   mic: "M8 6a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0ZM5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-3 0h6",
   send: "m4 12 16-8-6 16-3-7-7-1Zm7 1 9-9",
   pin: "M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
-  clock: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Zm-10-6v6l4 2",
+  download: "M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4",
   bell: "M5 10a7 7 0 0 1 14 0q0 5 2 7H3q2-2 2-7ZM10 20q2 3 4 0M12 3V2",
   info: "M8 4H6q-2 0-2 2v13q0 2 2 2h12q2 0 2-2V6q0-2-2-2h-2M8 3h8v4H8ZM8 12h8m-8 4h5",
   shield: "m12 2 8 3v6q0 7-8 11-8-4-8-11V5Zm-4 10 3 3 5-6",
   staff: "M3 15v-3a9 9 0 1 1 18 0v5q0 4-6 4h-3M3 12h4v6H5q-2 0-2-2Zm18 0h-4v6h3",
   check: "m4 12 5 5L20 6", close: "M5 5l14 14M5 19 19 5",
   audio: "M3 9h4l5-5v16l-5-5H3Zm13-1q4 4 0 8m3-11q7 7 0 14",
-  reset: "M3 4v6h6m-6 0a9 9 0 1 1 2 8",
 };
 function Icon({ name, size = 19 }) {
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none"
@@ -48,7 +47,7 @@ function Waveform() {
   </svg>;
 }
 
-// Decorative clinic illustration, drawn locally so the demo needs no image service.
+// Decorative clinic illustration, drawn locally without an external image service.
 function ClinicArt() {
   return <svg viewBox="0 0 400 144" className="cr-clinic" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
     <defs>
@@ -90,52 +89,67 @@ function ClinicArt() {
   </svg>;
 }
 
-const clinics = [
-  { name: "Eye clinic", site: "CityCare Hospital, Gwalior", desk: "Reception A · Ground floor" },
-  { name: "Dental clinic", site: "Lakeview Clinic, Gwalior", desk: "Dental desk · First floor" },
-  { name: "General OPD", site: "Central Hospital, Gwalior", desk: "OPD desk · Ground floor" },
-];
-const initialVisit = { clinic: 0, date: "Fri, 8 Jan 2027", time: "10:00 AM", reminder: false };
-const monday = "Mon, 11 Jan 2027";
-const moveSample = "Meri Friday wali eye clinic appointment Monday subah 10 baje shift kar do. Ek din pehle SMS bhi bhej dena.";
-const actions = [["visit", "Book a visit", "book"], ["pin", "Find a clinic", "directory"],
-  ["bell", "Reminders", "reminder"], ["info", "Visit instructions", "info"]];
+const clinics = ["Eye clinic", "Dental clinic", "General OPD"];
+const actions = [["visit", "Plan a visit", "book"], ["pin", "Find a clinic", "directory"],
+  ["bell", "Reminders", "reminder"], ["info", "Visit checklist", "info"]];
 const tabs = [["wave", "Care assistant", "home"], ["calendar", "My visits", "visits"], ["history", "Activity", "history"]];
 const voice = window.SpeechRecognition || window.webkitSpeechRecognition;
 const soundWave = <Waveform />;
 
+function today() {
+  const now = new Date();
+  return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+
+const startTime = visit => new Date(visit.date + "T" + visit.time);
+const when = (visit, locale = "en-IN") => startTime(visit).toLocaleString(locale, {
+  weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit"
+});
+
 function VisitDetails({ visit }) {
-  const clinic = clinics[visit.clinic];
   return <>
-    <h3>{clinic.name}</h3>
-    <p className="cr-row"><Icon name="pin" size={17}/>{clinic.site}</p>
-    <div className="cr-row cr-when"><Icon name="calendar" size={17}/>{visit.date}<span/><Icon name="clock" size={17}/>{visit.time}</div>
+    <h3>{clinics[visit.clinic]}</h3>
+    <p className="cr-row cr-when"><Icon name="calendar" size={17}/>{when(visit)}</p>
   </>;
+}
+
+// Only an explicit download puts an event outside this tab. Omit the transcript and clinic.
+function exportVisit(visit) {
+  const utc = date => date.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  const lines = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ResQRoute//Visit planner//EN",
+    "BEGIN:VEVENT", "UID:" + visit.id + "@resqroute", "SEQUENCE:" + visit.revision,
+    "DTSTAMP:" + utc(new Date()), "DTSTART:" + utc(startTime(visit)),
+    "SUMMARY:Appointment", "CLASS:PRIVATE",
+  ];
+  if (visit.reminder) lines.push("BEGIN:VALARM", "ACTION:DISPLAY",
+    "DESCRIPTION:Upcoming appointment", "TRIGGER:-P1D", "END:VALARM");
+  lines.push("END:VEVENT", "END:VCALENDAR", "");
+  const url = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "appointment.ics";
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
 export default function CareNavigator() {
   const [screen, setScreen] = useState("home");
-  const [visits, setVisits] = useState([initialVisit]);
+  const [visits, setVisits] = useState([]);
   const [activity, setActivity] = useState([]);
-  const [draft, setDraft] = useState(initialVisit);
+  const [draft, setDraft] = useState(null);
   const [intent, setIntent] = useState("");
   const [text, setText] = useState("");
   const [lang, setLang] = useState("en-IN");
   const [status, setStatus] = useState("");
   const [listening, setListening] = useState(false);
-  const [simulateDelay, setSimulateDelay] = useState(false);
   const recognition = useRef(null);
   const panel = useRef(null);
   const hindi = lang === "hi-IN";
   const mixed = lang === "mix";
-  const visit = visits.find(v => v.clinic === draft.clinic);
-  const next = visits[0];
-  const sample = visits.find(v => v.clinic === 0).date === monday
-    ? "Meri eye clinic visit ke liye kya laana hai?" : moveSample;
+  const visit = visits.find(v => v.id === draft?.id);
+  const next = visits.find(v => startTime(v) > new Date());
   const current = screen === "history" || screen === "visits" ? screen : "home";
-  const verified = visit && visit.time === draft.time && visit.date === draft.date;
-  const reminderDay = draft.date === monday ? "Sun, 10 Jan" : "Thu, 7 Jan";
-
   const speechLanguage = mixed ? "hi-IN" : lang;
 
   function stopVoice() {
@@ -158,46 +172,43 @@ export default function CareNavigator() {
   }
   function log(message) { setActivity(prev => [message, ...prev]); }
 
-  function start(task, selected, withSMS = false) {
+  function edit(task, selected, reminder = false) {
     setIntent(task);
-    setSimulateDelay(withSMS);
-    if (!selected && ["move", "reminder", "info"].includes(task)) {
-      if (visits.length > 1) return go("pick");
-      selected = next;
-    }
-    if (selected) setDraft({ ...selected, reminder: withSMS || selected.reminder });
-    if (task === "move") go("slots");
-    else if (task === "reminder") go("review");
-    else go(task);
+    setDraft({ ...selected, reminder: reminder || selected.reminder });
+    go(task === "reminder" ? "review" : "slots");
   }
 
-  // A small, allow-listed admin demo. Unknown and clinical requests stay out of scheduling.
+  function start(task, clinic = -1, wantsReminder = false) {
+    setIntent(task);
+    setDraft({ clinic, date: "", time: "", reminder: wantsReminder });
+    if (task === "move" || task === "reminder") {
+      const matches = visits.filter(v => clinic < 0 || v.clinic === clinic);
+      if (matches.length === 1) return edit(task, matches[0], wantsReminder);
+      return go("pick");
+    }
+    go(task === "book" && clinic >= 0 ? "slots" : task);
+  }
+
+  // Match administrative tasks only. Patients choose dates and times explicitly.
   function interpret(request) {
     const q = request.trim().toLowerCase();
     if (!q) return;
-    if (/pain|hurt|emergency|urgent|symptom|prescri|medic|treat|dose|diagnos|fever|bleed|breath|dard|dawai|दर्द|दवा|इलाज|बुखार|इमरजेंसी|staff|human|doctor advice/.test(q)) return go("staff");
-    const wantsInstructions = /instruct|prepare|bring|kya la|तैयारी|निर्देश/.test(q);
-    const sms = /remind|sms|yaad|याद|रिमाइंड/.test(q);
-    const clinic = clinics.findIndex((_, i) => [/eye|aankh|आंख|आँख|आई क्लिनिक/, /dent|teeth|दांत|दाँत/, /general|opd|ओपीडी/][i].test(q));
-    const selected = visits.find(v => v.clinic === clinic);
-    if (/cancel|delete|remove|रद्द/.test(q)) return go("staff");
-    if (/shift|reschedul|move|change|badal|बदल|शिफ्ट/.test(q)) {
-      if (clinic >= 0 && !selected) return go("visits");
-      return start("move", selected, sms);
-    }
-    if (clinic >= 0 && !selected && (sms || wantsInstructions)) return go("visits");
-    if (wantsInstructions) return start("info", selected);
+    if (/pain|hurt|emergency|urgent|symptom|prescri|medic|treat|dose|diagnos|fever|bleed|breath|dard|dawai|दर्द|दवा|इलाज|बुखार|इमरजेंसी|staff|human|doctor advice|cancel|delete|remove|रद्द/.test(q)) return go("staff");
+    const reminder = /remind|sms|yaad|याद|रिमाइंड/.test(q);
+    const clinic = [/eye|aankh|आंख|आँख|आई क्लिनिक/, /dent|teeth|दांत|दाँत/, /general|opd|ओपीडी/].findIndex(re => re.test(q));
+    if (/shift|reschedul|move|change|badal|बदल|शिफ्ट/.test(q)) return start("move", clinic, reminder);
+    if (/checklist|instruct|prepare|bring|kya la|तैयारी|निर्देश/.test(q)) return start("info");
     if (/find|near|where|locat|kahan|कहाँ|खोज/.test(q)) return start("directory");
-    if (/book|बुक|schedule/.test(q)) return start("book");
-    if (sms) return start("reminder", selected);
+    if (/book|plan|add|बुक|schedule/.test(q)) return start("book", clinic, reminder);
+    if (reminder) return start("reminder", clinic);
     if (/my visits|appointment|अपॉइंटमेंट/.test(q)) return go("visits");
     go("staff");
   }
 
   function listen() {
     if (listening) return recognition.current?.stop();
-    if (!voice) return setStatus("Voice input is unavailable here. Type below or try the sample.");
-    if (!window.confirm("Use your microphone for this demo? Your browser may send audio to its speech service. Use sample details only.")) return;
+    if (!voice) return setStatus("Voice input is unavailable here. Type your request below.");
+    if (!window.confirm("Use your microphone? Your browser may send audio to its speech service. Leave out private medical details.")) return;
     const session = new voice();
     session.lang = speechLanguage;
     recognition.current = session;
@@ -209,7 +220,7 @@ export default function CareNavigator() {
       setStatus("Review your words below, then press send.");
     };
     session.onerror = () => {
-      if (recognition.current === session) setStatus("Couldn’t hear you. Type below or use the sample.");
+      if (recognition.current === session) setStatus("Couldn’t hear you. Type your request below.");
     };
     session.onend = () => {
       if (recognition.current !== session) return;
@@ -221,10 +232,9 @@ export default function CareNavigator() {
   }
 
   function readBack() {
-    const when = draft.date === monday ? "11 January" : "8 January";
     const summary = hindi || mixed
-      ? "आन्या शर्मा, " + clinics[draft.clinic].name + " में आपकी अपॉइंटमेंट " + when + " को " + draft.time + " पर है। " + (draft.reminder ? "एक दिन पहले एसएमएस रिमाइंडर।" : "कोई रिमाइंडर नहीं।")
-      : "Aanya Sharma. " + clinics[draft.clinic].name + ", " + clinics[draft.clinic].site + ", " + when + " at " + draft.time + (draft.reminder ? ". SMS one day before." : ". Reminder off.");
+      ? clinics[draft.clinic] + " के लिए आपकी योजना, " + when(draft, speechLanguage) + (draft.reminder ? "। एक दिन पहले रिमाइंडर।" : "।")
+      : clinics[draft.clinic] + " planned for " + when(draft) + (draft.reminder ? ". Calendar reminder one day before." : ".");
     window.speechSynthesis.cancel();
     const message = new SpeechSynthesisUtterance(summary);
     message.lang = speechLanguage;
@@ -234,105 +244,133 @@ export default function CareNavigator() {
     window.speechSynthesis.speak(message);
   }
 
-  function chooseClinic(clinic) {
-    const existing = visits.find(v => v.clinic === clinic);
-    if (existing) return start("move", existing);
-    setDraft({ clinic, date: monday, time: "", reminder: false });
-    setIntent("book");
-    go("slots");
+  function checkTime() {
+    const time = startTime(draft);
+    if (!(time > new Date())) {
+      setStatus("Choose a future date and time.");
+      return false;
+    }
+    if (visits.some(v => v.id !== draft.id && +startTime(v) === +time)) {
+      setStatus("Another visit is planned at that time. Choose a different time.");
+      return false;
+    }
+    return true;
   }
 
-  function confirm() {
-    const saved = { ...draft, pending: draft.reminder && simulateDelay };
-    const other = visits.filter(v => v.clinic !== saved.clinic);
-    setVisits([...other, saved].sort((a,b) => Number(a.date === monday) - Number(b.date === monday) || a.time.localeCompare(b.time)));
-    const label = intent === "reminder" ? "Reminder updated" : intent === "book" ? "Booked" : "Rescheduled";
-    log(label + " · " + clinics[saved.clinic].name + " · " + saved.date + " · " + saved.time);
+  function save() {
+    if (!checkTime()) return;
+    if (draft.reminder && startTime(draft) - Date.now() <= 86400000) {
+      setStatus("Uncheck the one-day alert to save this visit, or choose a later date.");
+      return;
+    }
+    const saved = { ...draft, id: draft.id || crypto.randomUUID(), revision: (draft.revision ?? -1) + 1 };
+    const others = visits.filter(v => v.id !== saved.id);
+    setVisits([...others, saved].sort((a, b) => startTime(a) - startTime(b)));
+    setDraft(saved);
+    const label = !visit ? "Visit added" : intent === "reminder" ? "Reminder updated" : "Visit updated";
+    log(label + " · " + clinics[saved.clinic] + " · " + when(saved));
     go("done");
   }
-  function retryReminder(target) {
-    // Reconcile this visit only. Never replay the appointment change.
-    setVisits(visits.map(v => v.clinic === target.clinic ? { ...v, pending: false } : v));
-    log("SMS reminder verified · " + clinics[target.clinic].name + " · " + target.time);
-    setSimulateDelay(false);
-  }
 
-  const buttons = (v) => <>
-    <button className="cr-outline" onClick={() => start("move", v)}><Icon name="calendar" size={17}/>Reschedule</button>
-    <button className="cr-square" title="Visit instructions" aria-label="Visit instructions" onClick={() => start("info", v)}><Icon name="info"/></button>
-  </>;
+  const buttons = v => <div className="cr-controls">
+    <button className="cr-outline" onClick={() => edit("move", v)}><Icon name="calendar" size={17}/>Change time</button>
+    <button className="cr-square" aria-label="Edit reminder" title="Edit reminder" onClick={() => edit("reminder", v)}><Icon name="bell"/></button>
+    <button className="cr-square" aria-label="Download calendar file" title="Download calendar file" onClick={() => exportVisit(v)}><Icon name="download"/></button>
+  </div>;
 
   function content() {
     switch (screen) {
       case "visits":
-      case "pick":
+      case "pick": {
+        const picking = screen === "pick";
+        const items = visits.filter(v => !picking || draft.clinic < 0 || draft.clinic === v.clinic);
         return <>
-          <h2>{screen === "pick" ? "Choose a visit" : "My visits"}</h2>
-          {visits.map(v => <div className="cr-item" key={v.clinic}>
+          <h2>{picking ? "Choose a visit" : "My visits"}</h2>
+          {!items.length && <>
+            <p>{picking ? "Add a visit before changing its time or reminder." : "You have no visits in this session."}</p>
+            <button className="cr-primary" onClick={() => start("book", picking ? draft.clinic : -1, picking && (intent === "reminder" || draft.reminder))}>Add a visit</button>
+          </>}
+          {items.map(v => <div className="cr-item" key={v.id}>
             <VisitDetails visit={v}/>
-            {screen === "visits" && (v.pending ?
-              <button className="cr-link cr-pending" onClick={() => retryReminder(v)}>Check pending reminder</button> :
-              <p>{v.reminder ? "SMS scheduled one day before" : "SMS reminder off"}</p>)}
-            <div className="cr-controls">{screen === "pick" ?
-              <button className="cr-primary" onClick={() => start(intent, v, simulateDelay)}>Select visit</button> :
-              <>{buttons(v)}<button className="cr-square" aria-label="Edit reminder" onClick={() => start("reminder", v)}><Icon name="bell"/></button></>}
-            </div>
+            {picking ? <button className="cr-outline cr-spaced" onClick={() => edit(intent, v, draft.reminder)}>Select visit</button> : <>
+              <p>{v.reminder ? "Calendar alert · 1 day before" : "No calendar alert selected"}</p>
+              {buttons(v)}
+            </>}
           </div>)}
+          {items.length > 0 && !picking && <p>Import the calendar file to keep a visit after closing this tab. Update any previous calendar entry separately.</p>}
         </>;
+      }
       case "history":
-        return <><h2>Activity</h2><p>Changes in this demo session</p>
+        return <><h2>Activity</h2><p>Changes in this session</p>
           {activity.length ? activity.map((entry, i) => <div className="cr-item cr-row" key={i}><Icon name="check"/>{entry}</div>) :
-            <div className="cr-item">No changes yet. Try rescheduling the eye clinic visit.</div>}</>;
+            <div className="cr-item">Your visit changes will appear here.</div>}</>;
       case "book":
-      case "directory":
-        return <><h2>{screen === "book" ? "Book a visit" : "Find a clinic"}</h2>
-          <p>Sample clinics in Gwalior · Select a service to view times.</p>
-          {clinics.map((c, i) => <button className="cr-choice" key={c.name} onClick={() => chooseClinic(i)}>
-            <Icon name="pin"/><span><b>{c.name}</b><small>{c.site}</small></span>
-            {visits.some(v => v.clinic === i) ? "Reschedule" : "Book"}<Icon name="right" size={16}/>
-          </button>)}</>;
+      case "directory": {
+        const search = screen === "directory";
+        return <>
+          <h2>{search ? "Find a clinic" : "Plan a visit"}</h2>
+          <p>{search ? "Select a service to search Google Maps in a new tab. Only the service name is included in the search." : "Choose a service. Confirm availability directly with the clinic."}</p>
+          {clinics.map((name, i) => search ?
+            <a className="cr-choice" key={name} href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name)}
+              target="_blank" rel="noreferrer"><Icon name="pin"/><span>{name}</span>Maps ↗</a> :
+            <button className="cr-choice" key={name} onClick={() => edit("book", { ...draft, clinic: i })}>
+              <Icon name="visit"/><span>{name}</span><Icon name="right" size={16}/>
+            </button>)}
+        </>;
+      }
       case "slots":
-        return <><h2>{intent === "move" ? "Reschedule your visit" : "Choose a time"}</h2>
-          <p>{clinics[draft.clinic].name} · {clinics[draft.clinic].site}</p>
-          {intent === "move" && <div className="cr-item">Current visit · {visit.date} at {visit.time}</div>}
-          <h3>Monday, 11 January 2027</h3>
-          <p>{hindi ? "सुबह 10 बजे का समय उपलब्ध नहीं है। दूसरा समय चुनें।" : mixed ? "10 baje ka slot full hai. Doosra time chunein." : "10:00 AM is full. Choose another time (IST)."}</p>
-          <div className="cr-slots">{["10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM"].map((time, i) =>
-            <button key={time} className="cr-outline" disabled={!i || visits.some(v => v.date === monday && v.time === time)}
-              onClick={() => { setDraft({ ...draft, date: monday, time }); go("review"); }}>{time}</button>)}</div>
-          <p>Your appointment stays unchanged until you confirm.</p></>;
+        return <>
+          <h2>{visit ? "Change your visit time" : "Choose a date and time"}</h2>
+          <p>{clinics[draft.clinic]} · {Intl.DateTimeFormat().resolvedOptions().timeZone.replaceAll("_"," ")}</p>
+          {visit && <div className="cr-item">Current plan · {when(visit)}</div>}
+          <form className="cr-date" onSubmit={event => { event.preventDefault(); if (checkTime()) go("review"); }}>
+            <label>Visit date<input type="date" min={today()} required value={draft.date} onChange={e => { setStatus(""); setDraft({ ...draft, date: e.target.value }); }}/></label>
+            <label>Time<input type="time" required value={draft.time} onChange={e => { setStatus(""); setDraft({ ...draft, time: e.target.value }); }}/></label>
+            <button className="cr-primary">Review visit</button>
+          </form>
+          <p role="status">{status || "This updates your personal plan only. Confirm the time with your clinic."}</p>
+        </>;
       case "review":
-        return <><h2>{intent === "reminder" ? "Manage reminder" : "Review your visit"}</h2>
-          <p>Demo patient · Aanya Sharma</p>
-          {window.speechSynthesis && <button className="cr-link cr-pending" onClick={readBack}><Icon name="audio" size={16}/>Read aloud</button>}
-          {status && <p role="status">{status}</p>}
+        return <>
+          <h2>{intent === "reminder" ? "Calendar reminder" : "Review your visit"}</h2>
+          {window.speechSynthesis && <button className="cr-link cr-spaced" onClick={readBack}><Icon name="audio" size={16}/>Read aloud</button>}
           <div className="cr-item"><VisitDetails visit={draft}/></div>
-          <label className="cr-consent"><input type="checkbox" checked={draft.reminder} onChange={e => setDraft({ ...draft, reminder: e.target.checked })}/>
-            SMS one day before · {reminderDay} at {draft.time} IST</label>
-          <p>Demo only. No real booking or SMS will be sent.</p>
-          <div className="cr-controls">{intent !== "reminder" && <button className="cr-outline" onClick={() => go("slots")}>Change time</button>}
-            <button className="cr-primary" onClick={confirm}>{intent === "reminder" ? "Save reminder" : intent === "move" ? "Confirm change" : "Confirm booking"}</button></div></>;
+          <label className="cr-consent"><input type="checkbox" checked={draft.reminder} onChange={e => { setStatus(""); setDraft({ ...draft, reminder: e.target.checked }); }}/>
+            Include a calendar alert one day before</label>
+          <p>{draft.reminder && startTime(draft) - Date.now() <= 86400000 ? "This visit is within 24 hours. You can add a shorter alert in your calendar after importing." : "Import the file into your calendar for alerts. No SMS is sent."}</p>
+          <p>This saves a personal plan in this tab. Your clinic receives no booking or changes.</p>
+          {status && <p role="status">{status}</p>}
+          <div className="cr-controls">
+            <button className="cr-outline" onClick={() => { setIntent(visit ? "move" : "book"); go("slots"); }}>Change time</button>
+            <button className="cr-primary" onClick={save}>{visit ? "Save changes" : "Save visit"}</button>
+          </div>
+        </>;
       case "done":
-        return <><h2>{verified ? (intent === "reminder" ? "Reminder updated" : "Visit confirmed") : "Check with staff"}</h2>
-          <p>Demo calendar · Aanya Sharma</p>
-          {verified && <div className="cr-item"><VisitDetails visit={visit}/></div>}
-          <p role="status">{!verified ? "We couldn’t verify the calendar." : visit.pending ?
-            "The SMS check timed out. Check again without rebooking." : visit.reminder ?
-            "SMS reminder scheduled · " + reminderDay + " at " + visit.time + " IST" : "SMS reminder off."}</p>
-          {verified && visit.pending ?
-            <button className="cr-primary" onClick={() => retryReminder(visit)}>Check reminder again</button> :
-            <button className="cr-primary" onClick={() => go("visits")}>View my visits</button>}</>;
+        return <>
+          <h2>Visit saved in this tab</h2>
+          <div className="cr-item"><VisitDetails visit={visit}/></div>
+          <p>Confirm your appointment with the clinic. Import the file into your calendar to keep the visit{visit.reminder ? " and its one-day alert" : ""}.</p>
+          {visit.revision > 0 && <p>If you already imported this visit, update that entry in your calendar.</p>}
+          <div className="cr-controls">
+            <button className="cr-primary" onClick={() => exportVisit(visit)}>Download calendar file</button>
+            <button className="cr-outline" onClick={() => go("visits")}>View my visits</button>
+          </div>
+        </>;
       case "info":
-        return <><h2>Visit instructions</h2><VisitDetails visit={draft}/>
-          <div className="cr-item"><b>{clinics[draft.clinic].desk}</b>
-            <p>Check in 15 minutes early. Bring your appointment reference and photo ID.</p></div>
-          <p>Source · {clinics[draft.clinic].site} sample check-in guide. Ask clinic staff about medical preparation.</p></>;
+        return <>
+          <h2>Visit checklist</h2>
+          <p>Check these details with the clinic before you travel.</p>
+          <div className="cr-item">Confirm your appointment, reception desk and check-in deadline.</div>
+          <div className="cr-item">Ask which documents or booking references you need.</div>
+          <div className="cr-item">Check access and transport arrangements. Ask clinic staff for any medical preparation instructions.</div>
+        </>;
       case "staff":
-        return <><h2>Staff assistance</h2><p>This demo handles appointments, clinic details and reminders. A qualified professional must handle medical questions.</p>
-          <div className="cr-item">No staff are connected. For an emergency, contact local emergency services directly. Do not wait for a reply here.</div>
-          <button className="cr-outline" onClick={() => { log("Staff review requested · Simulation only"); go("handoff"); }}>Simulate staff handoff</button></>;
-      case "handoff":
-        return <><h2>Sample handoff recorded</h2><p>No message or personal details were sent. Your visits are unchanged.</p></>;
+        return <>
+          <h2>Contact your clinic</h2>
+          <p>Contact the clinic directly for bookings, cancellations or changes to an existing appointment. This planner cannot reach staff on your behalf.</p>
+          <div className="cr-item">For medical questions, speak with a qualified healthcare professional. For an emergency, contact local emergency services directly.</div>
+          <button className="cr-outline" onClick={() => start("directory")}>Find a clinic</button>
+        </>;
     }
   }
 
@@ -349,14 +387,12 @@ export default function CareNavigator() {
             <option value="en-IN">English</option><option value="hi-IN">हिन्दी</option><option value="mix">Hinglish</option>
           </select>
         </div>
-        <span className="cr-avatar" title="Aanya Sharma · Demo patient">AS</span>
       </div>
     </div></div>
     <div className="cr-wrap cr-body" role="main">
       <div className="cr-intro">
-        <h1>Hello, Aanya<span>.</span></h1>
-        <span className="cr-demo">CareNavigator demo</span>
-        <button className="cr-link" onClick={() => go("staff")}><Icon name="staff" size={18}/>Staff assistance</button>
+        <h1>Plan your care<span>.</span></h1>
+        <button className="cr-link" onClick={() => go("staff")}><Icon name="staff" size={18}/>Clinic help</button>
       </div>
       <div className="cr-layout">
         <div>
@@ -387,23 +423,24 @@ export default function CareNavigator() {
         </div>
         <aside>
           <section className="cr-card cr-next">
-            <div className="cr-head"><h2>Next appointment</h2><span>Confirmed</span></div>
+            <div className="cr-head"><h2>Next visit</h2>{next && <span>Planned</span>}</div>
             <ClinicArt/>
             <div className="cr-details">
-              <VisitDetails visit={next}/>
-              <div className="cr-controls">{buttons(next)}</div>
+              {next ? <><VisitDetails visit={next}/>{buttons(next)}</> : <>
+                <h3>No upcoming visits</h3>
+                <p>Choose a service and add a date to your personal plan.</p>
+                <div className="cr-controls"><button className="cr-outline" onClick={() => start("book")}><Icon name="calendar" size={17}/>Add a visit</button></div>
+              </>}
             </div>
           </section>
-          <button className="cr-card cr-try" onClick={() => { setLang("mix"); interpret(sample); }}>
-            <span><Icon name="wave" size={20}/>Try a Hinglish request<Icon name="arrow" size={18}/></span>
-            <q>{sample}</q>
-          </button>
+          <section className="cr-card cr-note">
+            <h2><Icon name="bell"/>Calendar reminders</h2>
+            <p>Choose an alert when saving a visit, then import the file into your calendar.</p>
+          </section>
         </aside>
       </div>
       <div className="cr-footer">
-        <span><Icon name="shield" size={17}/>Sample data only. No real bookings or messages.</span>
-        <button className="cr-link" onClick={() => { go("home"); setVisits([initialVisit]); setActivity([]); setLang("en-IN"); }}><Icon name="reset" size={16}/>Reset demo</button>
-        <a href="#dispatch" target="_blank" rel="noreferrer">Dispatch demo <span aria-hidden="true">↗︎</span></a>
+        <span><Icon name="shield" size={17}/>Visits stay in this tab until you refresh or close it. Confirm bookings directly with your clinic.</span>
       </div>
     </div>
   </div>;

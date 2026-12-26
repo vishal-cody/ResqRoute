@@ -1,22 +1,15 @@
-import { lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import "./base.css";
+import CareNavigator from "./CareNavigator.jsx";
 
-const CareNavigator = lazy(() => import("./CareNavigator.jsx"));
-const DispatchDemo = lazy(() => import("./main.jsx"));
 const root = createRoot(document.getElementById("root"));
 
-function showDemo() {
-  const dispatch = window.location.hash === "#dispatch";
-  const View = dispatch ? DispatchDemo : CareNavigator;
-  document.title = dispatch ? "ResQRoute · Dispatch demo" : "ResQRoute · Care assistant";
-  root.render(
-    <Suspense fallback={<p role="status">Loading ResQRoute…</p>}>
-      <View />
-    </Suspense>
-  );
-  window.scrollTo(0, 0);
+// Keep the original dispatch workspace available to developers only.
+if (import.meta.env.DEV && window.location.hash === "#dispatch") {
+  import("./main.jsx").then(({ default: Dispatch }) => {
+    document.title = "ResQRoute · Dispatch";
+    root.render(<Dispatch />);
+  });
+} else {
+  root.render(<CareNavigator />);
 }
-
-window.addEventListener("hashchange", showDemo);
-showDemo();

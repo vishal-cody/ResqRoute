@@ -6,112 +6,62 @@
 </p>
 
 <p align="center">
-  <a href="https://resqroute-by-team-enigma.vercel.app/"><strong>🎙️ Open the Care Assistant ↗</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://resqroute-by-team-enigma.vercel.app/#dispatch">🚑 Dispatch simulation ↗</a>
-</p>
-
-<p align="center">
-  <a href="#try-it-with-aanya">Try it</a> ·
-  <a href="#can-meera-check-in-on-time">Solve a case</a> ·
-  <a href="#routing-experiment">See the results</a> ·
-  <a href="#how-care-os-works">Explore CARE-OS</a> ·
+  <a href="https://resqroute-by-team-enigma.vercel.app/"><strong>Open ResQRoute ↗</strong></a> ·
+  <a href="#plan-a-visit">Plan a visit</a> ·
+  <a href="#engineering">Engineering</a> ·
+  <a href="#routing-experiment">Routing research</a> ·
+  <a href="#how-care-os-works">CARE-OS</a> ·
   <a href="#roadmap">Roadmap</a> ·
   <a href="#run-locally">Run locally</a>
 </p>
 
-**Your appointment is confirmed, but the reminder check timed out. Do you need to book again?**
+ResQRoute helps people organise clinic visits by voice or text. Find a service, choose a time, check for conflicts and take the plan with you in your calendar.
 
-With ResQRoute, you keep your appointment and retry just the reminder. You can speak or type a request, compare available times and review the details before anything changes.
+> [!IMPORTANT]
+> **Confirm appointments directly with your clinic.** ResQRoute keeps your personal plan in this tab until you refresh or close it. It cannot reserve a clinic slot, send SMS messages or contact staff on your behalf.
 
-> [!NOTE]
-> **Use fictional details only.** This browser demo simulates appointments, reminders and staff handoffs. It cannot contact a clinic, send a text or dispatch a vehicle. Refreshing clears the session.
+## Plan a visit
 
-## Try it with Aanya
-
-Aanya has an eye appointment on Friday, 8 January 2027. She wants to move it to Monday and get a reminder.
-
-> “Meri Friday wali eye clinic appointment Monday subah 10 baje shift kar do. Ek din pehle SMS bhi bhej dena.”
->
-> *Move my Friday eye appointment to Monday at 10 AM and text me the day before.*
-
-1. Open the [Care Assistant](https://resqroute-by-team-enigma.vercel.app/) and select **Try a Hinglish request**. No microphone needed.
-2. Monday at 10 AM is full. Choose **10:30 AM**. Notice that **Next appointment** still shows Friday.
-3. Keep **SMS one day before** checked and select **Confirm change**. You’ll see **Visit confirmed** and a message that the SMS check timed out.
-4. Select **Check reminder again**, then inspect **My visits** and **Activity**.
+1. Choose **Plan a visit** or describe what you need. If you use the microphone, review the transcript before sending.
+2. Select a service, date and time. ResQRoute checks your other visits in this tab for a conflict.
+3. Review the details. For visits more than 24 hours away, you can include a calendar alert one day before. Select **Save visit**.
+4. Select **Download calendar file** and import `appointment.ics` into your calendar. Check that the event and any alert appear there.
 
 <details>
-<summary><strong>Did it work? Reveal the expected result</strong></summary>
+<summary><strong>Change a visit or reminder</strong></summary>
 
-| Where to look | What you should see |
+Open **My visits** and select **Change time** or the bell icon. Review the update and select **Save changes**. **Activity** records the change for this session.
+
+If you previously imported the event, update it in your calendar too. Downloading a revised file does not synchronise your calendar or notify a clinic.
+
+</details>
+
+<details>
+<summary><strong>Find a clinic and prepare for check-in</strong></summary>
+
+**Find a clinic** opens a Google Maps search for the service you select. The link includes the service name only. **Visit checklist** covers arrival time, documents and access arrangements to check with the clinic. Ask staff directly for medical preparation instructions.
+
+</details>
+
+<details>
+<summary><strong>Use voice input or read-aloud</strong></summary>
+
+Select English, हिन्दी or Hinglish. The browser provides speech recognition and playback where supported. Hinglish uses the Hindi speech setting. You can correct the transcript, type instead or use **Read aloud** to check a proposed visit.
+
+The browser may send audio to its speech provider. Leave sensitive medical details out of requests.
+
+</details>
+
+## Engineering
+
+| Component | Current behaviour |
 | --- | --- |
-| My visits | One eye clinic visit on Monday, 11 January at 10:30 AM IST |
-| Visit confirmed, after retry | SMS scheduled for Sunday, 10 January at 10:30 AM IST |
-| Activity | One reschedule and one reminder verification, newest first |
+| [Voice and text intake](src/CareNavigator.jsx#L193-L245) | Keyword matching identifies common administrative requests. The user chooses the date and time explicitly. |
+| [Visit planning](src/CareNavigator.jsx#L247-L273) | Rejects past times and clashes with other visits in the session. Updating a visit keeps its original identifier. |
+| [Calendar export](src/CareNavigator.jsx#L117-L134) | Creates an iCalendar file in the browser using UTC timestamps, a stable event ID and an optional alert. It omits the transcript and clinic name. |
+| [Privacy](src/CareNavigator.jsx#L136-L155) | React keeps visits and activity in memory. No patient account, database or API key is required. |
 
-[The retry function](src/CareNavigator.jsx#L245-L258) clears the pending reminder on the matching visit. It never calls the booking function again.
-
-**Try a variation.** Use **Reset demo** and repeat steps 1–3. This time, go straight to **My visits** and select **Check pending reminder**. Both paths should lead to the same result.
-
-</details>
-
-<details>
-<summary><strong>Try four more requests in three languages</strong></summary>
-
-Select **Reset demo** before each example. Type the request or choose a language, tap the microphone, review the transcript and send it.
-
-| Say or type | What to check |
-| --- | --- |
-| `Find a clinic` | Browse three sample clinics in Gwalior. Pick Dental clinic to book a new visit. |
-| `मेरी अपॉइंटमेंट बदल दो` | Choose another slot, then leave before confirming. Friday should still appear in **My visits**. |
-| `Meri eye clinic visit ke liye kya laana hai?` | Find the reception desk, check-in time and source of the sample instructions. |
-| `I need staff assistance` | Select **Simulate staff handoff**. Check **Activity** and confirm that the visit is unchanged. |
-
-Voice support depends on the browser. It may send audio to its speech service. Hinglish uses the Hindi speech setting. **Read aloud** is available on the review screen in supported browsers.
-
-</details>
-
-<details>
-<summary><strong>Explore the original dispatch simulation</strong></summary>
-
-Open the [dispatch demo](https://resqroute-by-team-enigma.vercel.app/#dispatch) and select **START AI PITCH DEMO**. Watch the five stages, especially the route change when traffic increases. You can also explore vehicle availability, hospital capacity and simulated payments.
-
-This separate prototype supplies the road model for our experiment. Its symptom classifier is outside the CareNavigator workflow and has no clinical use.
-
-</details>
-
-## Can Meera check in on time?
-
-The appointment and dispatch demos run separately today. Our **next milestone** is to match an appointment with an accessible ride.
-
-Meera needs a wheelchair-accessible ride and cannot leave before **10:00 AM**. Her appointment is at **10:30 AM**, but registration closes 15 minutes before each visit. With traffic, the fastest journey takes **19 minutes**.
-
-**What would you offer Meera?** Open a choice to see what happens.
-
-<details>
-<summary><strong>A</strong> · Keep the 10:00 pickup and the 10:30 appointment</summary>
-
-She arrives at **10:19 AM**. That is 11 minutes before her appointment, but **4 minutes after the 10:15 AM registration deadline**. A calendar check alone would miss the conflict.
-
-</details>
-
-<details>
-<summary><strong>B</strong> · Move the pickup to 9:55</summary>
-
-She would arrive at **10:14 AM**, with a minute to spare. But Meera told us she cannot leave before 10. A workable plan must respect that constraint.
-
-</details>
-
-<details>
-<summary><strong>C</strong> · Offer a 10:45 pickup and an 11:30 appointment</summary>
-
-With the same 19-minute journey, Meera arrives at **11:04 AM**. Registration for this slot closes at **11:15 AM**, leaving **11 minutes** to spare.
-
-> “Meera ji, 10:15 baje tak registration nahi ho payega. Kya main appointment 11:30 baje aur pickup 10:45 baje kar doon?”
-
-The assistant should check both openings and ask Meera before changing anything. If she agrees, it should verify both reservations, update the reminder and send her daughter only the details Meera approves. If she declines, her original bookings stay in place.
-
-</details>
+Our next goal is to connect clinic scheduling with accessible transport. A patient can arrive before an appointment and still miss registration. The planner needs to account for both deadlines.
 
 <details>
 <summary>Why we chose this problem</summary>
@@ -124,7 +74,7 @@ We designed the journey around people who make repeated visits, older adults, pa
 
 ## Routing experiment
 
-We tested every combination of clear, moderate and heavy traffic on the [six roads in the dispatch model](src/main.jsx#L75-L114). That gives **3⁶ = 729 scenarios** for each time budget. The numbers on the map are minutes in clear traffic. The direct route goes through C. The bypass goes through A and B.
+We tested every combination of clear, moderate and heavy traffic on the [six roads in our routing model](src/main.jsx#L75-L114). That gives **3⁶ = 729 scenarios** for each time budget. The numbers on the map are minutes in clear traffic. The direct route goes through C. The bypass goes through A and B.
 
 ```mermaid
 flowchart LR
@@ -153,7 +103,7 @@ All scenarios carry equal weight. These counts describe a synthetic network and 
 <details>
 <summary><strong>Reproduce the results or try a different deadline</strong></summary>
 
-The direct route is `Pickup → C → D → Hospital`. The bypass is `Pickup → A → B → D → Hospital`. Both share the final road. We ran the app’s A\* search with no blocked roads and checked its travel times against both paths.
+The direct route is `Pickup → C → D → Hospital`. The bypass is `Pickup → A → B → D → Hospital`. Both share the final road. We ran A\* search with no blocked roads and checked its travel times against both paths.
 
 Run this independent calculation with Node.js. Change `budgets` to test another deadline. Each road’s travel time is multiplied by 1 for clear traffic, 1.6 for moderate traffic or 3 for heavy traffic.
 
@@ -180,25 +130,9 @@ for (const minutes of budgets) {
 
 </details>
 
-<details>
-<summary><strong>See the frontend changes and browser checks</strong></summary>
-
-| Engineering decision | How we checked it |
-| --- | --- |
-| [Load dispatch only on demand](src/index.jsx#L5-L22) | Initial Care Assistant JavaScript and CSS fell from 291,544 to 223,846 bytes, **23.2% smaller** before compression. Dispatch assets loaded only after opening that view. |
-| [Keep a draft until consent](src/CareNavigator.jsx#L294-L314) | Changed the proposed time before confirming and checked that the original visit stayed intact. |
-| [Let patients correct speech input](src/CareNavigator.jsx#L197-L221) | Tested an editable simulated transcript and the fallback when speech recognition was unavailable. |
-| [Keep both demos usable](src/index.jsx) | Checked the assistant home screen at six widths from 320 to 1440 px and ran the five-stage dispatch simulation in Chromium. |
-
-These were local checks during the [frontend cleanup](https://github.com/vishal-cody/ResqRoute/commit/2d6db4614ca1dd7e210758dc44dadb48cc059c9c). The size comparison uses production builds from [before](https://github.com/vishal-cody/ResqRoute/tree/d59aebb2b7dddad43ec535cd2a6af234b5492afe) and [after](https://github.com/vishal-cody/ResqRoute/tree/2d6db4614ca1dd7e210758dc44dadb48cc059c9c) that change. We did not measure speech accuracy or real-world loading speed.
-
-</details>
-
 ## How CARE-OS works
 
-**Today**, the [Care Assistant](src/CareNavigator.jsx#L161-L195) matches keywords to a small set of tasks. React keeps the draft, visits and activity in memory. The [dispatch simulator](src/main.jsx) calculates routes separately.
-
-We designed **CARE-OS** (Coordinated Autonomous Recovery and Execution Orchestration System) to connect the two workflows. In this planned multi-agent system, a supervisor will delegate availability checks, ask for approval and verify each service record. If a slot disappears, the patient gets a revised plan to review.
+We designed **CARE-OS** (Coordinated Autonomous Recovery and Execution Orchestration System) to connect appointment scheduling and transport. In this planned multi-agent system, a supervisor will delegate availability checks, ask for approval and verify each service record. If a slot disappears, the patient gets a revised plan to review.
 
 ```mermaid
 flowchart TD
@@ -236,7 +170,7 @@ flowchart TD
 <details>
 <summary><strong>How the agents will avoid duplicate bookings</strong></summary>
 
-- **Patient Journey Compiler** turns the request into linked tasks. Meera’s registration deadline sets the latest possible arrival.
+- **Patient Journey Compiler** turns the request into linked tasks. The registration deadline sets the latest possible arrival.
 - **Self-Healing Coordination Engine** checks which tasks failed. A pending reminder leaves the confirmed appointment intact.
 - **Proof-of-Completion Protocol** ties each claim to a record. The booking record must match the approved slot. A scheduled message needs a notification record. Delivery needs its own receipt.
 
@@ -250,8 +184,8 @@ After a timeout, the verifier will look up the original request ID before retryi
 | --- | --- |
 | 1 · Multilingual intake | Switch languages mid-request, correct a date by voice and complete the same task with a keyboard or screen reader. |
 | 2 · Task memory | Resume an interrupted visit after identity verification without repeating confirmed steps. |
-| 3 · Connected services | Coordinate calendars, approved instructions, reminders and rides across 3 simulated hospitals, 10 providers and 5 accessible vehicles. |
-| 4 · Recovery | Handle Meera’s delay, cancellations and timeouts without duplicate reservations or unapproved changes. |
+| 3 · Connected services | Coordinate calendars, approved instructions, reminders and rides across a test network of 3 hospitals, 10 providers and 5 accessible vehicles. |
+| 4 · Recovery | Handle travel delays, cancellations and timeouts without duplicate reservations or unapproved changes. |
 | 5 · Evaluation | Compare manual coordination, fixed automation and CARE-OS on the same 100 synthetic journeys. |
 
 <details>
@@ -273,7 +207,7 @@ These are future targets. The routing experiment measures travel time only.
 <details>
 <summary><strong>Future pilots and technology options</strong></summary>
 
-After simulation testing, we aim to run supervised pilots with authorised hospitals and transport partners. We want patients to repeat fewer details and staff to spend less time reconciling bookings. Priorities include more Indian languages, low-bandwidth access, accessible pickup preferences and revocable caregiver permissions.
+After testing the 100 journeys, we aim to run supervised pilots with authorised hospitals and transport partners. We want patients to repeat fewer details and staff to spend less time reconciling bookings. Priorities include more Indian languages, low-bandwidth access, accessible pickup preferences and revocable caregiver permissions.
 
 | Layer | Candidates for evaluation |
 | --- | --- |
@@ -287,13 +221,13 @@ After simulation testing, we aim to run supervised pilots with authorised hospit
 
 ## Safety and privacy
 
-ResQRoute handles **administrative tasks only**. Clinical questions, diagnosis, prescriptions, treatment and emergency triage belong with qualified professionals. The demo’s **Staff assistance** screen simulates a handoff. No staff or emergency services are connected.
+ResQRoute handles **administrative tasks only**. Diagnosis, prescriptions, treatment and emergency triage belong with qualified professionals. **Clinic help** directs patients to contact the clinic. No staff or emergency services are connected.
 
-Before using real patient data, the system must verify identity, collect only necessary details and obtain permission before booking, changing, cancelling or sharing anything. It must also restrict access by role, encrypt data in transit and at rest, redact audit logs and enforce retention limits.
+Before connecting to patient records, the system must verify identity, collect only necessary details and obtain permission before booking, changing, cancelling or sharing anything. It must also restrict access by role, encrypt data in transit and at rest, redact audit logs and enforce retention limits.
 
 ## Run locally
 
-The demo uses React, Vite, CSS and SVG. To get started, install Node.js 22.12 or newer with npm. No backend, account or API keys are required.
+The frontend uses React, Vite, CSS and SVG. To get started, install Node.js 22.12 or newer with npm. No backend, account or API keys are required.
 
 ```bash
 git clone https://github.com/vishal-cody/ResqRoute.git
@@ -302,7 +236,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. Select **Dispatch demo** in the footer to switch demos. For a production preview, run `npm run build` followed by `npm run preview`.
+Open the URL printed by Vite. For a production preview, run `npm run build` followed by `npm run preview`.
 
 ## Team Enigma
 
@@ -313,4 +247,4 @@ Open the URL printed by Vite. Select **Dispatch demo** in the footer to switch d
 | Khushi | ITM University |
 | Gauri | MITS-DU |
 
-[Back to the walkthrough ↑](#try-it-with-aanya)
+[Back to visit planning ↑](#plan-a-visit)
