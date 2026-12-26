@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
-import { createRoot } from "react-dom/client";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import "./style.css";
-import CareNavigator from "./CareNavigator.jsx";
+
+// This simulation is loaded separately from the patient assistant.
 
 const playAudioAlert = (type) => {
   try {
@@ -35,15 +35,15 @@ const playAudioAlert = (type) => {
       gain.gain.setValueAtTime(0.05, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
       osc.start(now); osc.stop(now + 0.05);
     }
-  } catch (e) {}
+  } catch {}
 };
 
 const vehiclesData = [
-  { id: "AMB-01", type: "Ambulance", cap: "BASIC", eta: "9 min", state: "Available", x: 17, y: 70, driver: "Rajesh Kumar", phone: "+91 98260 11201", speed: "42 km/h", fuel: "84%", vitals: "Basic Stretcher, O2 Cylinder" },
-  { id: "AMB-07", type: "Ambulance", cap: "ICU", eta: "5 min", state: "En route", x: 30, y: 63, driver: "Vikram Sharma", phone: "+91 98260 44921", speed: "58 km/h", fuel: "92%", vitals: "Ventilator Active, Defibrillator Ready" },
-  { id: "AMB-12", type: "Ambulance", cap: "ICU", eta: "8 min", state: "Available", x: 67, y: 24, driver: "Anita Roy", phone: "+91 98260 77319", speed: "0 km/h (Standby)", fuel: "78%", vitals: "Full ICU Suite, Cardiac Monitor" },
-  { id: "AMB-16", type: "Ambulance", cap: "TRAUMA", eta: "11 min", state: "Available", x: 80, y: 71, driver: "Suresh Patel", phone: "+91 98260 33104", speed: "35 km/h", fuel: "65%", vitals: "Trauma Care Kit, Blood Transfusion Ready" },
-  { id: "FIRE-03", type: "Fire Rescue", cap: "FIRE_RESCUE", eta: "4 min", state: "Available", x: 20, y: 73, driver: "Amit Singh", phone: "+91 98260 99820", speed: "62 km/h", fuel: "90%", vitals: "Heavy Cutter, Hydraulic Extrication" },
+  { id: "AMB-01", type: "Ambulance", cap: "BASIC", state: "Available", x: 17, y: 70, driver: "Rajesh Kumar", phone: "+91 98260 11201", speed: "42 km/h", fuel: "84%", vitals: "Basic Stretcher, O2 Cylinder" },
+  { id: "AMB-07", type: "Ambulance", cap: "ICU", state: "En route", x: 30, y: 63, driver: "Vikram Sharma", phone: "+91 98260 44921", speed: "58 km/h", fuel: "92%", vitals: "Ventilator Active, Defibrillator Ready" },
+  { id: "AMB-12", type: "Ambulance", cap: "ICU", state: "Available", x: 67, y: 24, driver: "Anita Roy", phone: "+91 98260 77319", speed: "0 km/h (Standby)", fuel: "78%", vitals: "Full ICU Suite, Cardiac Monitor" },
+  { id: "AMB-16", type: "Ambulance", cap: "TRAUMA", state: "Available", x: 80, y: 71, driver: "Suresh Patel", phone: "+91 98260 33104", speed: "35 km/h", fuel: "65%", vitals: "Trauma Care Kit, Blood Transfusion Ready" },
+  { id: "FIRE-03", type: "Fire Rescue", cap: "FIRE_RESCUE", state: "Available", x: 20, y: 73, driver: "Amit Singh", phone: "+91 98260 99820", speed: "62 km/h", fuel: "90%", vitals: "Heavy Cutter, Hydraulic Extrication" },
 ];
 
 const SYMPTOMS = [
@@ -60,9 +60,9 @@ const SYMPTOMS = [
 ];
 
 const hospitalNetwork = [
-  { id: "HB", name: "Gwalior City Hospital B", type: "Level 1 Trauma & ICU", icu: 4, vent: 3, beds: 8, load: 52, distance: 7.3, specialization: "Cardiac ICU Trauma", score: 91 },
-  { id: "HA", name: "Jay Arogya Hospital A", type: "Level 2 General", icu: 2, vent: 1, beds: 12, load: 78, distance: 9.1, specialization: "General Surgery Burns", score: 67 },
-  { id: "HC", name: "Kamla Raja Hospital C", type: "Level 1 Pediatric Neuro", icu: 6, vent: 5, beds: 15, load: 34, distance: 12.5, specialization: "Pediatric Neuro Ortho", score: 58 },
+  { id: "HB", name: "Gwalior City Hospital B", type: "Level 1 Trauma & ICU", icu: 4, vent: 3, load: 52, distance: 7.3, specialization: "Cardiac ICU Trauma", score: 91 },
+  { id: "HA", name: "Jay Arogya Hospital A", type: "Level 2 General", icu: 2, vent: 1, load: 78, distance: 9.1, specialization: "General Surgery Burns", score: 67 },
+  { id: "HC", name: "Kamla Raja Hospital C", type: "Level 1 Pediatric Neuro", icu: 6, vent: 5, load: 34, distance: 12.5, specialization: "Pediatric Neuro Ortho", score: 58 },
 ];
 
 const timeline = [
@@ -96,7 +96,7 @@ function calculateRoute(isBlocked, trafficState) {
       const used = current.path.slice(1).map((node, index) => ROAD_EDGES.find((edge) => (edge.from === current.path[index] && edge.to === node) || (edge.to === current.path[index] && edge.from === node)));
       const rawEta = used.reduce((sum, edge) => sum + edge.time, 0);
       const adjustedEta = used.reduce((sum, edge) => { const mult = TRAFFIC_MULTIPLIERS[traffic[edge.edgeId] || "Clear"]; return sum + edge.time * mult; }, 0);
-      return { path: current.path.map((node) => MAP_NODES[node]), nodeNames: current.path, edges: used, distance: used.reduce((sum, edge) => sum + edge.distance, 0), eta: rawEta, adjustedEta, timeSaved: adjustedEta > rawEta ? Math.round(adjustedEta - rawEta) : 0, usesBypass: current.path.includes("A") };
+      return { path: current.path.map((node) => MAP_NODES[node]), distance: used.reduce((sum, edge) => sum + edge.distance, 0), adjustedEta, timeSaved: adjustedEta > rawEta ? Math.round(adjustedEta - rawEta) : 0, usesBypass: current.path.includes("A") };
     }
     for (const edge of ROAD_EDGES) {
       if (isBlocked && edge.roadId === "C-D") continue;
@@ -124,13 +124,15 @@ function classifySymptoms(selectedList) {
     if (!s) return;
     if (capRank[s.cap] > capRank[topCap]) topCap = s.cap;
     if (priRank[s.priority] > priRank[topPri]) topPri = s.priority;
-    steps.push({ symptom: s.label, priority: s.priority, cap: s.cap, reason: s.reason });
+    steps.push({ symptom: s.label, reason: s.reason });
   });
   const capToType = { ICU: "Medical Emergency", TRAUMA: "Accident", BASIC: "Medical Emergency" };
   return { cap: topCap, priority: topPri, emergencyType: capToType[topCap], steps };
 }
 
-function App() {
+const directRoute = calculateRoute(false, DEFAULT_TRAFFIC);
+
+export default function DispatchDemo() {
   const [stage, setStage] = useState(0);
   const [blocked, setBlocked] = useState(false);
   const [tab, setTab] = useState("command");
@@ -155,7 +157,7 @@ function App() {
   const [showHospitalNet, setShowHospitalNet] = useState(false);
   const [selectedHospital, setSelectedHospital] = useState(hospitalNetwork[0]);
   const [paymentDone, setPaymentDone] = useState(false);
-  const [paymentRef] = useState("RZP" + Math.random().toString(36).slice(2, 10).toUpperCase());
+  const [paymentRef] = useState(() => "RZP" + Math.random().toString(36).slice(2, 10).toUpperCase());
   const [impactLives, setImpactLives] = useState(0);
   const [impactHosp, setImpactHosp] = useState(0);
 
@@ -225,7 +227,6 @@ function App() {
   };
 
   const reroute = () => {
-    if (stage < 2) { setToast("Create an emergency assignment before changing the road network."); return; }
     const nextBlocked = !blocked; setBlocked(nextBlocked); triggerSound(nextBlocked ? "reroute" : "click");
     if (transporting) setSeconds(nextBlocked ? 780 : 600);
     setToast(nextBlocked ? (transporting ? "Road C-D blocked - A* excluded the edge and selected Collector Bypass." : "Road C-D blocked - the planned hospital leg has been rerouted.") : (transporting ? "Road C-D restored - A* recovered the direct arterial corridor." : "Road C-D restored - the planned hospital leg returned to direct corridor."));
@@ -233,8 +234,7 @@ function App() {
 
   const transporting = !isFire && stage >= 4;
   const scenePath = isFire ? [[20, 73], [48, 49]] : [[30, 63], [48, 49]];
-  const activeRoute = calculateRoute(blocked, trafficState);
-  const directRoute = calculateRoute(false, DEFAULT_TRAFFIC);
+  const activeRoute = useMemo(() => calculateRoute(blocked, trafficState), [blocked, trafficState]);
   const transportPath = activeRoute.path;
 
   const pointOnPath = (path, progress) => {
@@ -267,7 +267,7 @@ function App() {
   };
 
   return (
-    <main className={`app-root ${mapMode === "dark" ? "theme-dark-root" : ""}`}>
+    <main>
       <nav>
         <div className="brand">
           <span className="mark">+</span>
@@ -331,7 +331,7 @@ function App() {
 
       <div className="statusbar">
         <span className="pulse"></span>
-        <span className="toast-text">{toast}</span>
+        <span>{toast}</span>
         <span className="api">A* ROUTING - AI TRIAGE - GREEN CORRIDOR ACTIVE</span>
       </div>
 
@@ -440,7 +440,7 @@ function App() {
           <p className="note">Deterministic dispatch engine - zero human delay.</p>
         </aside>
 
-        <div className={`map panel mode-${mapMode}`}>
+        <div className={mapMode === "dark" ? "map panel mode-dark" : "map panel"}>
           <div className="maphead">
             <div><p>LIVE GEOSPATIAL COMMAND GRID</p><h2>Gwalior Response Grid</h2></div>
             <div className="legend">
@@ -489,7 +489,7 @@ function App() {
               {mapMode === "traffic" && ROAD_EDGES.map((edge) => {
                 const level = trafficState[edge.edgeId] || "Clear";
                 const cls = level === "Heavy" ? "traffic-heavy" : level === "Moderate" ? "traffic-moderate" : "traffic-clear";
-                return <path key={edge.edgeId} d={edge.svgPath.replace(/,/g, ' ')} className={cls} />;
+                return <path key={edge.edgeId} d={edge.svgPath} className={cls} />;
               })}
               <g className="roadgrid"><path d="M0 26H100M0 49H100M0 54H100M0 63H100M0 73H100M20 0V100M30 0V100M48 0V100M63 0V100M78 0V100" /></g>
               <g className="avenues"><path d="M0 49H100M48 0V100M0 73H100M78 0V100" /><path d="M0 88L20 73 30 63 48 49 63 36 78 26 100 11" /></g>
@@ -634,7 +634,7 @@ function App() {
               <div className="progress">
                 <span className="done">ASSIGNED</span><i></i>
                 <span className={stage > 2 ? "done" : ""}>EN ROUTE</span><i></i>
-                <span className={stage > 3 || (isFire && stage === 5) ? "done" : ""}>{isFire ? "INCIDENT" : "AT SCENE"}</span>
+                <span className={stage > 3 ? "done" : ""}>{isFire ? "INCIDENT" : "AT SCENE"}</span>
                 {!isFire && (<><i></i><span className={stage > 4 ? "done" : ""}>HOSPITAL</span></>)}
               </div>
               <button className="accept" onClick={advanceTrip} disabled={stage === 5}>
@@ -666,7 +666,7 @@ function App() {
             <div className="road">
               <span>P</span>
               {(activeRoute.usesBypass ? ["A", "B", "D", "H"] : ["C", "D", "H"]).map((node, index) => (
-                <React.Fragment key={node}><i className={activeRoute.usesBypass && index === 0 ? "bypass-edge" : ""}></i><span>{node}</span></React.Fragment>
+                <Fragment key={node}><i className={activeRoute.usesBypass && index === 0 ? "bypass-edge" : ""}></i><span>{node}</span></Fragment>
               ))}
             </div>
           )}
@@ -686,12 +686,12 @@ function App() {
           <p className="muted">{isFire ? "Eligible fire units are ranked by lowest ETA; route distance breaks ties." : stage < 2 ? "Create an assignment, then toggle traffic to see the A* engine adapt." : activeRoute.usesBypass && !blocked ? `Bypass saves ~${activeRoute.timeSaved} min vs congested direct route.` : "Simulate real-time congestion to watch the engine select a clearer corridor."}</p>
           {!isFire && (
             <div className="sim-buttons">
-              <button className={stage < 2 ? "disabled" : isTrafficCongested ? "traffic-active" : ""}
-                onClick={() => { if (stage < 2) { setToast("Create an emergency assignment before simulating traffic."); return; } const nextTraffic = isTrafficCongested ? DEFAULT_TRAFFIC : CONGESTED_TRAFFIC; setTrafficState(nextTraffic); triggerSound(nextTraffic === CONGESTED_TRAFFIC ? "reroute" : "click"); setToast(nextTraffic === CONGESTED_TRAFFIC ? "Heavy traffic on P-C and C-D - A* rerouting via Collector Bypass!" : "Traffic normalized - A* restored direct arterial corridor."); }}
+              <button className={isTrafficCongested ? "traffic-active" : ""}
+                onClick={() => { const nextTraffic = isTrafficCongested ? DEFAULT_TRAFFIC : CONGESTED_TRAFFIC; setTrafficState(nextTraffic); triggerSound(nextTraffic === CONGESTED_TRAFFIC ? "reroute" : "click"); setToast(nextTraffic === CONGESTED_TRAFFIC ? "Heavy traffic on P-C and C-D - A* rerouting via Collector Bypass!" : "Traffic normalized - A* restored direct arterial corridor."); }}
                 disabled={stage < 2}>
                 {isTrafficCongested ? "CLEAR TRAFFIC" : "SIMULATE HEAVY TRAFFIC"}
               </button>
-              <button className={stage < 2 ? "disabled" : ""} onClick={reroute} disabled={stage < 2}>
+              <button onClick={reroute} disabled={stage < 2}>
                 {blocked ? "RESTORE ROAD C-D" : "BLOCK ROAD C-D"}
               </button>
             </div>
@@ -748,14 +748,3 @@ function App() {
     </main>
   );
 }
-
-const root = createRoot(document.getElementById("root"));
-function showDemo() {
-  const dispatch = window.location.hash === "#dispatch";
-  document.title = dispatch ? "ResQRoute · Dispatch demo" : "ResQRoute · Care assistant";
-  root.render(dispatch ? <App /> : <CareNavigator />);
-  window.scrollTo(0, 0);
-}
-
-window.addEventListener("hashchange", showDemo);
-showDemo();

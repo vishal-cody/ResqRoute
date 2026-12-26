@@ -1,0 +1,34 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f5f1;
+  color: #132525;
+  font-family: Manrope, Arial, sans-serif;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -1.3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand > span:nth-child(2) > span {
+  color: #ef5a4f;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #f0544c;
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+}

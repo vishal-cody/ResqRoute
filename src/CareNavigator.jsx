@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./care.css";
 
 const icons = {
@@ -136,6 +136,8 @@ export default function CareNavigator() {
   const verified = visit && visit.time === draft.time && visit.date === draft.date;
   const reminderDay = draft.date === monday ? "Sun, 10 Jan" : "Thu, 7 Jan";
 
+  const speechLanguage = mixed ? "hi-IN" : lang;
+
   function stopVoice() {
     recognition.current?.abort();
     recognition.current = null;
@@ -174,6 +176,7 @@ export default function CareNavigator() {
     const q = request.trim().toLowerCase();
     if (!q) return;
     if (/pain|hurt|emergency|urgent|symptom|prescri|medic|treat|dose|diagnos|fever|bleed|breath|dard|dawai|दर्द|दवा|इलाज|बुखार|इमरजेंसी|staff|human|doctor advice/.test(q)) return go("staff");
+    const wantsInstructions = /instruct|prepare|bring|kya la|तैयारी|निर्देश/.test(q);
     const sms = /remind|sms|yaad|याद|रिमाइंड/.test(q);
     const clinic = clinics.findIndex((_, i) => [/eye|aankh|आंख|आँख|आई क्लिनिक/, /dent|teeth|दांत|दाँत/, /general|opd|ओपीडी/][i].test(q));
     const selected = visits.find(v => v.clinic === clinic);
@@ -182,8 +185,8 @@ export default function CareNavigator() {
       if (clinic >= 0 && !selected) return go("visits");
       return start("move", selected, sms);
     }
-    if (clinic >= 0 && !selected && (sms || /instruct|prepare|bring|kya la|तैयारी|निर्देश/.test(q))) return go("visits");
-    if (/instruct|prepare|bring|kya la|तैयारी|निर्देश/.test(q)) return start("info", selected);
+    if (clinic >= 0 && !selected && (sms || wantsInstructions)) return go("visits");
+    if (wantsInstructions) return start("info", selected);
     if (/find|near|where|locat|kahan|कहाँ|खोज/.test(q)) return start("directory");
     if (/book|बुक|schedule/.test(q)) return start("book");
     if (sms) return start("reminder", selected);
@@ -196,7 +199,7 @@ export default function CareNavigator() {
     if (!voice) return setStatus("Voice input is unavailable here. Type below or try the sample.");
     if (!window.confirm("Use your microphone for this demo? Your browser may send audio to its speech service. Use sample details only.")) return;
     const session = new voice();
-    session.lang = mixed ? "hi-IN" : lang;
+    session.lang = speechLanguage;
     recognition.current = session;
     setListening(true);
     setStatus("Listening…");
@@ -224,7 +227,7 @@ export default function CareNavigator() {
       : "Aanya Sharma. " + clinics[draft.clinic].name + ", " + clinics[draft.clinic].site + ", " + when + " at " + draft.time + (draft.reminder ? ". SMS one day before." : ". Reminder off.");
     window.speechSynthesis.cancel();
     const message = new SpeechSynthesisUtterance(summary);
-    message.lang = mixed ? "hi-IN" : lang;
+    message.lang = speechLanguage;
     message.onerror = e => {
       if (!["canceled","interrupted"].includes(e.error)) setStatus("Read aloud unavailable. Check the details above.");
     };

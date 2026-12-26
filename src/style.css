@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono&family=Playfair+Display:ital,wght@0,700;1,700&display=swap");
 .closure line {
   stroke: #b63631;
   stroke-width: 1.25;
@@ -58,8 +58,7 @@
   background: #e67837;
   border-color: #ffe0bf;
 }
-.simulator button:disabled,
-.simulator button.disabled {
+.simulator button:disabled {
   cursor: not-allowed;
   opacity: 0.5;
 }
@@ -70,16 +69,6 @@
 .road i.bypass-edge {
   background: #23866d;
   height: 3px;
-}
-.block {
-  outline: 3px solid #fff;
-  outline-offset: 2px;
-}
-.block small {
-  box-shadow: 0 2px 7px #7b302b2b;
-}
-.activeroute.transport {
-  filter: drop-shadow(0 1px 1px #0d554880);
 }
 .park {
   fill: #cfe2ce;
@@ -122,9 +111,6 @@
   top: 20%;
   transform: rotate(-90deg);
 }
-.mapfield {
-  background: #dfe8dd !important;
-}
 .citymap {
   position: absolute;
   inset: 0;
@@ -136,22 +122,6 @@
   fill: #eaf0e8;
   stroke: #cfdbcf;
   stroke-width: 0.22;
-}
-.minorroads path {
-  fill: none;
-  stroke: #d0dbd0;
-  stroke-width: 1.1;
-}
-.majorroads path {
-  fill: none;
-  stroke: #f8faf7;
-  stroke-width: 4.2;
-  filter: drop-shadow(0 1px 0 #bfcbbf);
-}
-.secondaryroads path {
-  fill: none;
-  stroke: #f4f7f3;
-  stroke-width: 2.1;
 }
 .routeoutline {
   fill: none;
@@ -171,6 +141,7 @@
   animation: routeflow 1s linear infinite;
 }
 .activeroute.transport {
+  filter: drop-shadow(0 1px 1px #0d554880);
   stroke: #167d68;
 }
 .neighborhood {
@@ -351,17 +322,7 @@
   .maphud {
     display: none;
   }
-}
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  background: #f4f5f1;
-  color: #132525;
-  font-family: Manrope, Arial, sans-serif;
-}
-main {
+}main {
   max-width: 1500px;
   margin: auto;
   background: #f7f8f5;
@@ -375,36 +336,7 @@ nav {
   padding: 0 4.4%;
   gap: 48px;
   background: #fbfcfa;
-}
-.brand {
-  font-weight: 800;
-  font-size: 22px;
-  letter-spacing: -1.3px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.brand > span:nth-child(2) > span {
-  color: #ef5a4f;
-}
-.brand small {
-  font: 8px "DM Mono";
-  letter-spacing: 1.5px;
-  color: #70817e;
-  margin-left: 4px;
-}
-.mark {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: #f0544c;
-  color: #fff;
-  font-size: 24px;
-  line-height: 1;
-}
-.navlinks {
+}.navlinks {
   display: flex;
   gap: 25px;
   margin-left: auto;
@@ -552,14 +484,14 @@ nav {
   color: #16865e;
   background: #e1f2eb;
 }
-label {
+main label {
   display: block;
   font: 9px "DM Mono";
   color: #6a7e79;
   letter-spacing: 0.7px;
   margin-top: 20px;
 }
-select {
+main select {
   width: 100%;
   appearance: none;
   background: #f7f9f7;
@@ -665,58 +597,7 @@ select {
   height: 324px;
   position: relative;
   overflow: hidden;
-  background: #e5eee6;
-  background-image:
-    linear-gradient(
-      35deg,
-      transparent 48%,
-      #cfddce 49%,
-      #cfddce 51%,
-      transparent 52%
-    ),
-    linear-gradient(
-      110deg,
-      transparent 45%,
-      #d5e1d4 46%,
-      #d5e1d4 48%,
-      transparent 49%
-    );
-}
-.grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(#d8e3d850 1px, transparent 1px),
-    linear-gradient(90deg, #d8e3d850 1px, transparent 1px);
-  background-size: 35px 35px;
-}
-.route {
-  position: absolute;
-  width: 60%;
-  height: 45%;
-  left: 24%;
-  top: 30%;
-  border: 4px solid transparent;
-  border-top-color: #e85249;
-  border-right-color: #e85249;
-  border-radius: 0 35px 0 0;
-  transform: rotate(-11deg);
-  filter: drop-shadow(0 1px 1px #a3363070);
-}
-.route.alternate {
-  border-top-color: #e85249;
-  border-right-color: transparent;
-  border-bottom-color: #e85249;
-  transform: rotate(6deg);
-  top: 27%;
-}
-.route.ghost {
-  border: 2px dashed #a8b5ad;
-  width: 56%;
-  height: 40%;
-  left: 26%;
-  top: 38%;
-  transform: rotate(4deg);
+  background: #dfe8dd;
 }
 .pin {
   position: absolute;
@@ -759,6 +640,8 @@ select {
   border-color: #d6edf6;
 }
 .block {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
   position: absolute;
   z-index: 4;
   color: #fff;
@@ -772,6 +655,7 @@ select {
   box-shadow: 0 0 0 4px #fdd5d1;
 }
 .block small {
+  box-shadow: 0 2px 7px #7b302b2b;
   position: absolute;
   color: #a53b35;
   background: #fff;
@@ -982,23 +866,6 @@ select {
   background: #5d998a;
   flex: 1;
 }
-.road i.closed {
-  background: #e3554d;
-  height: 4px;
-  position: relative;
-}
-.road i.closed:after {
-  content: "×";
-  position: absolute;
-  color: #fff;
-  right: 42%;
-  top: -8px;
-  background: #e3554d;
-  border-radius: 50%;
-  width: 16px;
-  height: 16px;
-  text-align: center;
-}
 .simulator button {
   width: 100%;
   padding: 10px;
@@ -1049,7 +916,6 @@ footer span {
   nav {
     padding: 0 5%;
   }
-  .brand small,
   .live {
     display: none;
   }
@@ -1219,7 +1085,7 @@ footer span {
 /* Tactical Dark Mode Map Theme */
 .mode-dark .mapfield,
 .mode-dark .citymap {
-  background: #0f172a !important;
+  background: #0f172a;
 }
 
 .mode-dark .blocks path {
@@ -1274,15 +1140,6 @@ footer span {
 
 @keyframes trafficFlow {
   to { stroke-dashoffset: -12; }
-}
-
-/* Alternate Route Overlay */
-.alternate-path {
-  fill: none;
-  stroke: #f59e0b;
-  stroke-width: 2;
-  stroke-dasharray: 4 3;
-  opacity: 0.85;
 }
 
 /* Floating Telematics Inspection Card */
@@ -1490,8 +1347,6 @@ footer span {
   fill: #1e293b;
   font-weight: 700;
 }
-
-.mode-dark .node-label { fill: #e2e8f0; }
 
 /* Landmark labels */
 .landmark {
@@ -2062,4 +1917,9 @@ footer span {
   border-top: 1px solid rgba(255,255,255,0.06);
   font: 8px "DM Mono";
   color: #475569;
+}
+
+.care-return { color:#126d66; font:700 13px Manrope,Arial,sans-serif; letter-spacing:0; margin-left:6px; }
+@media (max-width: 540px) {
+  .care-return { font-size:11px; }
 }

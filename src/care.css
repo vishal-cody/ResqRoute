@@ -1,5 +1,4 @@
 /* Care assistant styles are scoped to keep the dispatch dashboard unchanged. */
-.care-return { color:#126d66; font:700 13px Manrope,Arial,sans-serif; letter-spacing:0; margin-left:6px; }
 .care {
   --ink:#102f35; --muted:#536d73; --teal:#007e73; --line:#dce8e8;
   background:#f5f9fa; min-height:100vh; color:var(--ink); font-size:14px;
@@ -96,7 +95,7 @@
 .cr-try q { display:block; margin-top:11px; font-size:14px; font-weight:500; line-height:1.65; color:#3f6263; }
 .cr-footer { gap:25px; font-size:12px; color:var(--muted); margin-top:28px; border-top:1px solid var(--line); padding-top:20px; }
 .cr-footer span { gap:7px; margin-right:auto; }
-.cr-footer a { color:inherit; text-decoration:none; font-weight:700; }
+.cr-footer a { display:flex; gap:5px; color:inherit; text-decoration:none; font-weight:700; }
 .cr-footer a:hover { text-decoration:underline; }
 
 /* Appointment flow */
@@ -111,7 +110,7 @@
 .cr-choice small { display:block; font-size:13px; color:var(--muted); font-weight:500; }
 .cr-slots { display:flex; gap:9px; flex-wrap:wrap; margin:23px 0; }
 .cr-slots button:disabled { text-decoration:line-through; cursor:default; opacity:.54; border-color:#c4d5d5; }
-.care .cr-consent { display:flex; align-items:center; gap:10px; letter-spacing:0; font:inherit; color:var(--ink); cursor:pointer; }
+.care .cr-consent { margin-top:20px; display:flex; align-items:center; gap:10px; letter-spacing:0; font:inherit; color:var(--ink); cursor:pointer; }
 .cr-consent input { width:19px; height:19px; margin:0; accent-color:var(--teal); flex-shrink:0; }
 @media(max-width:990px) {
   .cr-bar { gap:28px; }
@@ -139,7 +138,10 @@
   .care .brand { font-size:21px; }
   .care .mark, .cr-avatar { width:31px; height:31px; }
   .cr-tabs button, .cr-intro .cr-link, .cr-lang { font-size:12px; gap:5px; }
-  .cr-demo { display:none; }
+  .cr-demo { display:block; font-size:0; padding:3px 6px; }
+  .cr-demo::after { content:"Demo"; font-size:10px; }
+  .cr-footer a span { width:auto; }
+  .cr-input input { font-size:16px; }
   .cr-intro { gap:5px; }
   .care h1 { font-size:23px; }
   .care .cr-assistant { min-height:0; padding:24px 0 17px; }
@@ -163,19 +165,11 @@
   .cr-controls button.cr-primary, .cr-controls button.cr-outline { padding:5px; }
   .care .cr-choice { padding:10px; gap:6px; }
   .cr-footer { font-size:11px; }
-  .care-return { font-size:11px; }
 }
 .care .cr-pending { color:var(--teal); margin-top:12px; }
-.cr-footer a { display:flex; gap:5px; }
 @media(min-width:991px) {
   .cr-clinic { height:145px; }
   .care .cr-try { margin-top:25px; padding-block:28px; }
-}
-@media(max-width:540px) {
-  .cr-demo { display:block; font-size:0; padding:3px 6px; }
-  .cr-demo::after { content:"Demo"; font-size:10px; }
-  .cr-footer a span { width:auto; }
-  .cr-input input { font-size:16px; }
 }
 @media(max-width:380px) {
   .cr-intro .cr-link { font-size:11px; }
